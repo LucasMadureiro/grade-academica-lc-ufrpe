@@ -1,8 +1,8 @@
 # 🎓 Planejador Acadêmico Gamificado | UFRPE (LCC & BCC)
 
-Uma aplicação web interativa desenvolvida para ajudar os estudantes de **Licenciatura em Computação (Noite)** e **Bacharelado em Ciência da Computação (Tarde)** da UFRPE a organizarem seus horários de forma inteligente, visual e motivadora.
+Uma aplicação web interativa desenvolvida para ajudar os estudantes de **Licenciatura em Computação (Noite)** e **Bacharelado em Ciência da Computação (Tarde)** da UFRPE a organizarem seus horários, acompanharem o progresso curricular e simularem a previsão de formatura de forma inteligente e visual.
 
-O projeto vai muito além de uma simples tabela de horários: funciona como um Web App completo diretamente no navegador do usuário, sem necessidade de banco de dados ou login.
+O projeto funciona como um Web App completo diretamente no navegador do usuário, sem necessidade de banco de dados ou login.
 
 ---
 
@@ -12,29 +12,30 @@ Acesse o projeto online: (https://lucasmadureiro.github.io/grade-academica-lc-uf
 
 ---
 
-## ✨ Novidades da Versão 3.1 (Multi-Curso & Desktop Pro)
+## ✨ Novidades da Versão 3.2 (Previsão de Formatura & Caminho Crítico)
 
-* **🔄 Suporte Unificado LCC + BCC:** Alterne instantaneamente entre a grade noturna de Licenciatura em Computação (1º ao 9º período) e a grade vespertina de Ciência da Computação (1º ao 5º período), com sincronização automática de **19 pares de disciplinas equivalentes**.
-* **🪟 Navbar Fixa com Glassmorphism:** Barra superior translúcida com seletores em pílula (`LCC | BCC` e `Guiado | Livre`), alternador de tema e barra de progresso global sempre visíveis.
-* **🃏 Cards em 2 Linhas com Badges e Tooltips:** Visual limpo separando o nome da disciplina das etiquetas de horário (`3T23`, `6T45`), além de *popovers* flutuantes ao passar o mouse exibindo pré-requisitos, correquisitos e equivalências.
-* **📅 Grade Horária com Faixas de Turno:** Coluna lateral destacando **Manhã**, **Tarde** e **Noite**, acompanhada de botão `×` no *hover* para remover disciplinas direto da tabela.
+* **🎓 Simulador de Previsão de Formatura (DAG):** Analisa o grafo de dependências do curso, considera as disciplinas já concluídas e as que estão em curso na grade atual e projeta o semestre exato de conclusão (`ex.: 2028.2`).
+* **🔥 Identificação de Caminho Crítico e Gargalos:** Calcula automaticamente a maior cadeia sequencial de pré-requisitos pendentes (ex.: `Metodologia do Ensino → ESO I → ESO II → ESO III → ESO IV`), destacando as disciplinas sem folga que atrasam o curso em caso de reprovação.
+* **⚠️ Teste de Estresse ("E se eu reprovar..."):** Permite simular a reprovação de qualquer disciplina em curso ou disponível e calcula em tempo real se a data final de formatura será empurrada ou se o atraso é absorvido por outras trilhas.
+* **📅 Cronograma Sugerido Semestre a Semestre:** Gera uma linha do tempo futura distribuindo as matérias pendentes sem choques de horário, respeitando correquisitos e o limite máximo de disciplinas por semestre escolhido pelo aluno.
 
 ---
 
 ## ✨ Funcionalidades Principais
 
-### 🎮 Gamificação e Acompanhamento
+### 🔄 Multi-Curso & Interface Moderna (V3.1)
 
-* **Insígnias por Período:** Cada período possui uma insígnia oculta que é desbloqueada automaticamente ao concluir 100% de suas disciplinas.
-* **Barra de Progresso Global:** Acompanhamento visual em tempo real, indo de **Calouro** a **Formado 🏆**, conforme o aluno avança no curso.
-* **Dashboard de Carga Horária:** Cálculo automático do total de disciplinas e horas semanais selecionadas.
+* **Suporte Unificado LCC + BCC:** Alterne instantaneamente entre a grade noturna de Licenciatura em Computação (1º ao 9º período) e a grade vespertina de Ciência da Computação (1º ao 5º período), com sincronização automática de **19 pares de disciplinas equivalentes**.
+* **Navbar Fixa com Glassmorphism:** Barra superior translúcida com seletores em pílula (`LCC | BCC` e `Guiado | Livre`), acesso rápido ao simulador de formatura, alternador de tema (`Claro | Escuro`) e barra de progresso global sempre visíveis.
+* **Cards em 2 Linhas com Badges e Tooltips:** Visual limpo separando o nome da disciplina das etiquetas de horário (`3T23`, `6T45`), além de *popovers* flutuantes ao passar o mouse exibindo pré-requisitos, correquisitos e equivalências.
+* **Grade Horária com Faixas de Turno:** Coluna lateral destacando **Manhã**, **Tarde** e **Noite**, acompanhada de botão `×` no *hover* para remover disciplinas direto da tabela.
 
-### ⚙️ Motor de Lógica e Segurança
+### 🎮 Gamificação e Motor de Lógica
 
-* **🤖 Algoritmo Auto-Completar (Solver):** Um clique preenche os horários livres da grade priorizando cronologicamente os primeiros períodos disponíveis.
-* **🔒 Motor de Requisitos Acadêmicos:** Bloqueia visual e funcionalmente disciplinas com pré-requisitos pendentes ou exige correquisitos simultâneos no **🎯 Modo Guiado**, permitindo rascunhos livres no **🎈 Modo Livre**.
-* **Sistema Anti-Colisão & Persistência:** Impede choques de horário com feedback visual e salva todo o progresso localmente no navegador (`localStorage`).
-* **📸 Exportação para Imagem:** Integração com `html2canvas` para baixar a grade montada em `.png`.
+* **Insígnias por Período & Barra de Progresso:** Cada período desbloqueia uma insígnia ao atingir 100% de conclusão, enquanto a barra global acompanha a evolução de **Calouro** a **Formado 🏆**.
+* **🤖 Algoritmo Auto-Completar (Solver):** Preenche os horários livres da grade com um clique, priorizando cronologicamente os primeiros períodos disponíveis.
+* **🔒 Motor de Requisitos & Anti-Colisão:** Valida pré-requisitos, correquisitos simultâneos e choques de horário no **🎯 Modo Guiado**, ou libera rascunhos livres no **🎈 Modo Livre**.
+* **Persistência & Exportação:** Salva todo o estado localmente no navegador (`localStorage`) e exporta a grade horária em `.png` de alta resolução via `html2canvas`.
 
 ---
 
@@ -42,7 +43,7 @@ Acesse o projeto online: (https://lucasmadureiro.github.io/grade-academica-lc-uf
 
 * **HTML5:** Estruturação semântica.
 * **CSS3:** Variáveis nativas, Flexbox, Grid, Glassmorphism (`backdrop-filter`) e animações `@keyframes`.
-* **JavaScript (ES6+):** Gerenciamento de estado, sincronização de equivalências, `localStorage` e manipulação dinâmica do DOM.
+* **JavaScript (ES6+):** Algoritmos de grafos (DFS para caminho crítico), escalonamento de semestres, sincronização de equivalências e manipulação dinâmica do DOM.
 * **html2canvas:** Captura e exportação da grade horária em imagem.
 
 ---
@@ -50,10 +51,10 @@ Acesse o projeto online: (https://lucasmadureiro.github.io/grade-academica-lc-uf
 ## 📖 Como Usar
 
 1. **Escolha seu curso:** Selecione **LCC (Noite)** ou **BCC (Tarde)** na barra superior.
-2. **Monte seu semestre:** Clique nas disciplinas para encaixá-las na grade ou use `+ Todos` no topo de cada período.
-3. **Adicione seus extras:** Clique em qualquer célula vazia da grade para registrar estágio, monitoria ou atividades pessoais.
-4. **Marque o que já pagou:** Clique em **✔** ao lado da disciplina para concluí-la — ela sairá da grade, atualizará a barra de progresso e sincronizará equivalências com o outro curso.
-5. **Salve sua grade:** Clique em **📸 Baixar PNG** para exportar a tabela em alta resolução.
+2. **Marque o que já pagou:** Clique em **✔** ao lado das disciplinas concluídas para atualizar seu progresso e sincronizar equivalências automaticamente.
+3. **Monte seu semestre:** Clique nas disciplinas para encaixá-las na grade ou use **✨ Auto-Completar**.
+4. **Simule sua formatura:** Clique em **🎓 Previsão de Formatura** na barra superior para visualizar seus gargalos, o cronograma futuro e testar cenários de reprovação.
+5. **Exporte sua grade:** Clique em **📸 Baixar PNG** para salvar a tabela em alta resolução.
 
 ---
 
