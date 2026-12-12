@@ -1019,7 +1019,28 @@ function baixarGrade() {
 
   html2canvas(tabelaGrade, {
     backgroundColor: document.body.classList.contains("dark-mode") ? "#111827" : "#ffffff",
-    scale: 2
+    scale: 2,
+    onclone: (docClone) => {
+      // Garante opacidade 100% e cores sólidas nos blocos das disciplinas
+      docClone.querySelectorAll(".celula-bloco").forEach(bloco => {
+        bloco.style.animation = "none";
+        bloco.style.opacity = "1";
+      });
+
+      // Corrige a coluna "Turno" no PNG (html2canvas não renderiza bem writing-mode vertical-rl)
+      const thTurno = docClone.querySelector(".col-turno");
+      if (thTurno) {
+        thTurno.style.width = "68px";
+        thTurno.innerText = "TURNO";
+      }
+
+      docClone.querySelectorAll(".turno-cell").forEach(td => {
+        td.style.writingMode = "horizontal-tb";
+        td.style.transform = "none";
+        td.style.fontSize = "11px";
+        td.style.letterSpacing = "0.02em";
+      });
+    }
   }).then(canvas => {
     const link = document.createElement("a");
     link.download = `grade-ufrpe-${cursoAtual}.png`;
