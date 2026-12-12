@@ -8,7 +8,7 @@ O projeto vai muito além de uma simples tabela de horários: funciona como um W
 
 ## 🚀 Demonstração
 
-Acesse o projeto online: (https://lucasmadureiro.github.io/grade-academica-lc-ufrpe/)**
+Acesse o projeto online: (https://lucasmadureiro.github.io/grade-academica-lc-ufrpe/)
 
 ---
 
