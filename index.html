@@ -37,6 +37,9 @@
           <button type="button" id="seg-livre" class="seg-btn" onclick="selecionarModo(true)">🎈 Livre</button>
         </div>
 
+        <!-- Botão Simulador de Formatura -->
+        <button type="button" id="btn-previsao" class="btn-nav-previsao" onclick="abrirModalPrevisao()">🎓 Previsão de Formatura</button>
+
         <!-- Botão Tema -->
         <button type="button" id="btn-tema" class="btn-nav-tema" onclick="toggleTema()">🌙 Modo Escuro</button>
       </div>
@@ -101,9 +104,9 @@
 
           <button type="button" id="btn-auto" class="btn-action btn-auto" onclick="gerarGradeAutomatica()">✨ Auto-Completar</button>
           <button type="button" id="btn-baixar" class="btn-action btn-primary" onclick="baixarGrade()">📸 Baixar PNG</button>
-          <button type="button" class="btn-action btn-ghost" onclick="limparMaterias()">Limpar Matérias</button>
-          <button type="button" class="btn-action btn-ghost" onclick="limparExtras()">Limpar Extras</button>
-          <button type="button" class="btn-action btn-danger" onclick="limparTudo()">Resetar Tudo</button>
+          <button type="button" id="btn-limpar-materias" class="btn-action btn-ghost" onclick="limparMaterias()">Limpar Matérias</button>
+          <button type="button" id="btn-limpar-extras" class="btn-action btn-ghost" onclick="limparExtras()">Limpar Extras</button>
+          <button type="button" id="btn-limpar-tudo" class="btn-action btn-danger" onclick="limparTudo()">Resetar Tudo</button>
         </div>
       </div>
 
@@ -126,6 +129,83 @@
       </div>
     </section>
   </main>
+
+  <!-- MODAL: SIMULADOR DE PREVISÃO DE FORMATURA & CAMINHO CRÍTICO -->
+  <div id="modal-previsao" class="modal-backdrop oculta" role="dialog" aria-modal="true" aria-labelledby="modal-previsao-titulo" onclick="fecharModalFora(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-previsao-titulo">🎓 Previsão de Formatura &amp; Caminho Crítico</h2>
+          <p id="modal-previsao-sub" class="modal-sub">Análise de dependências (DAG), gargalos e projeção semestre a semestre</p>
+        </div>
+        <button type="button" class="modal-close" onclick="fecharModalPrevisao()" aria-label="Fechar">×</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- KPIs de Resumo -->
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <span class="kpi-label">Disciplinas Restantes</span>
+            <strong id="kpi-restantes" class="kpi-value">0</strong>
+            <small id="kpi-em-curso" class="kpi-foot">0 na grade atual</small>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">Semestres Futuros</span>
+            <strong id="kpi-semestres" class="kpi-value">0</strong>
+            <small class="kpi-foot">além do semestre atual</small>
+          </div>
+          <div class="kpi-box destaque">
+            <span class="kpi-label">Previsão de Conclusão</span>
+            <strong id="kpi-formatura" class="kpi-value">—</strong>
+            <small id="kpi-semestre-base" class="kpi-foot">Base: 2026.2</small>
+          </div>
+          <div class="kpi-box alerta">
+            <span class="kpi-label">Gargalos Críticos</span>
+            <strong id="kpi-gargalos" class="kpi-value">0</strong>
+            <small class="kpi-foot">sem folga de reprovação</small>
+          </div>
+        </div>
+
+        <!-- Barra de Controles de Simulação -->
+        <div class="sim-controls">
+          <div class="sim-field">
+            <label for="sim-reprovacao">⚠️ Simular Reprovação ("E se eu reprovar..."):</label>
+            <select id="sim-reprovacao" onchange="atualizarSimulacaoPrevisao()">
+              <option value="">Nenhuma (cenário ideal de aprovação)</option>
+            </select>
+          </div>
+
+          <div class="sim-field compact">
+            <label for="sim-limite">Limite por semestre:</label>
+            <select id="sim-limite" onchange="atualizarSimulacaoPrevisao()">
+              <option value="5">Até 5 cadeiras</option>
+              <option value="6" selected>Até 6 cadeiras</option>
+              <option value="7">Até 7 cadeiras</option>
+              <option value="8">Sem limite (máx. grade)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Resultado do Teste de Reprovação -->
+        <div id="sim-impacto-banner" class="impacto-banner oculta"></div>
+
+        <!-- Trilha do Caminho Crítico -->
+        <div class="critico-box">
+          <div class="critico-header">
+            <span class="critico-badge">🔥 Caminho Crítico (Maior Cadeia de Pré-requisitos)</span>
+            <span id="critico-tamanho" class="critico-meta"></span>
+          </div>
+          <div id="critico-trilha" class="critico-trilha"></div>
+        </div>
+
+        <!-- Linha do Tempo Semestre a Semestre -->
+        <div class="timeline-section">
+          <h3>📅 Projeção Sugerida Semestre a Semestre</h3>
+          <div id="timeline-grid" class="timeline-grid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- TOOLTIP CUSTOMIZADO FLUTUANTE -->
   <div id="custom-tooltip" class="custom-tooltip oculta" role="tooltip"></div>

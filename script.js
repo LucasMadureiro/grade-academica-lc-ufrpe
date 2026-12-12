@@ -317,7 +317,6 @@ let atividades = JSON.parse(localStorage.getItem("minhasAtividades")) || {};
 const gradeBody = document.querySelector("#grade tbody");
 const domMap = new Map();
 
-// Cria as 6 linhas da tabela com coluna de Turno mesclada (rowSpan = 2)
 ordemHorarios.forEach((codigo, idx) => {
   const tr = gradeBody.insertRow();
 
@@ -454,6 +453,360 @@ function checarRequisitos(d) {
 }
 
 /* ===============================
+   SIMULADOR DE PREVISÃO DE FORMATURA & CAMINHO CRÍTICO (DAG)
+=============================== */
+function obterSemestreAtualInfo() {
+  const agora = new Date();
+  const ano = agora.getFullYear();
+  const semestre = agora.getMonth() < 6 ? 1 : 2;
+  return { ano, semestre };
+}
+
+function avancarSemestre(info, passos) {
+  let { ano, semestre } = info;
+  for (let i = 0; i < passos; i++) {
+    if (semestre === 1) {
+      semestre = 2;
+    } else {
+      semestre = 1;
+      ano += 1;
+    }
+  }
+  return { ano, semestre, label: `${ano}.${semestre}` };
+}
+
+// Calcula para cada disciplina a maior cadeia de dependentes futuros (Caminho Crítico)
+function calcularPesosCaminhoCritico(listaDisciplinas) {
+  const mapaFilhos = new Map();
+  listaDisciplinas.forEach(d => mapaFilhos.set(d.n, []));
+
+  listaDisciplinas.forEach(d => {
+    (d.req || []).forEach(reqNome => {
+      if (mapaFilhos.has(reqNome)) {
+        mapaFilhos.get(reqNome).push(d.n);
+      }
+    });
+  });
+
+  const memo = new Map();
+
+  function dfs(nome) {
+    if (memo.has(nome)) return memo.get(nome);
+    const filhos = mapaFilhos.get(nome) || [];
+    if (filhos.length === 0) {
+      const res = { profundidade: 1, trilha: [nome] };
+      memo.set(nome, res);
+      return res;
+    }
+
+    let melhorFilho = { profundidade: 0, trilha: [] };
+    filhos.forEach(f => {
+      const sub = dfs(f);
+      if (sub.profundidade > melhorFilho.profundidade) {
+        melhorFilho = sub;
+      }
+    });
+
+    const res = {
+      profundidade: 1 + melhorFilho.profundidade,
+      trilha: [nome, ...melhorFilho.trilha]
+    };
+    memo.set(nome, res);
+    return res;
+  }
+
+  listaDisciplinas.forEach(d => dfs(d.n));
+  return memo;
+}
+
+// Mapeia disciplinas na grade atual, incluindo equivalentes adicionadas pelo outro curso
+function obterDisciplinasEmCursoMapeadas(listaAtual, pagasSimuladas) {
+  const nomesBrutosGrade = Array.from(new Set(Object.values(usadas)));
+  const mapeadas = [];
+
+  nomesBrutosGrade.forEach(nomeGrade => {
+    const direta = listaAtual.find(d => d.n === nomeGrade);
+    if (direta && !pagasSimuladas.has(direta.n) && !mapeadas.some(m => m.nome === direta.n)) {
+      mapeadas.push({ nome: direta.n, original: nomeGrade, viaEquivalencia: false });
+      return;
+    }
+
+    const objOutroCurso = todasDisciplinas.find(d => d.n === nomeGrade);
+    if (objOutroCurso) {
+      const equivNoCursoAtual = listaAtual.find(d => saoEquivalentes(d, objOutroCurso));
+      if (equivNoCursoAtual && !pagasSimuladas.has(equivNoCursoAtual.n) && !mapeadas.some(m => m.nome === equivNoCursoAtual.n)) {
+        mapeadas.push({
+          nome: equivNoCursoAtual.n,
+          original: nomeGrade,
+          viaEquivalencia: true
+        });
+      }
+    }
+  });
+
+  return mapeadas;
+}
+
+function executarSimulacao(disciplinaReprovada = "", limitePorSemestre = 6) {
+  const listaAtual = getDisciplinasAtuais();
+  const pesosCriticos = calcularPesosCaminhoCritico(listaAtual);
+  const baseSemestre = obterSemestreAtualInfo();
+
+  const pagasSimuladas = new Set(
+    concluidas.filter(nome => listaAtual.some(d => d.n === nome))
+  );
+
+  // Disciplinas atualmente montadas na grade (Semestre 0)
+  const mapeadasGrade = obterDisciplinasEmCursoMapeadas(listaAtual, pagasSimuladas);
+  const nomesNaGradeAtual = mapeadasGrade.map(m => m.nome);
+
+  const aprovadasNoSemestre0 = nomesNaGradeAtual.filter(n => n !== disciplinaReprovada);
+  const semestresTimeline = [];
+
+  if (mapeadasGrade.length > 0) {
+    semestresTimeline.push({
+      titulo: `${baseSemestre.ano}.${baseSemestre.semestre} (Em curso)`,
+      atual: true,
+      disciplinas: mapeadasGrade.map(item => ({
+        nome: item.viaEquivalencia ? `${item.nome} (via ${item.original})` : item.nome,
+        nomeBase: item.nome,
+        peso: (pesosCriticos.get(item.nome)?.profundidade) || 1,
+        reprovadaSim: item.nome === disciplinaReprovada
+      }))
+    });
+  }
+
+  aprovadasNoSemestre0.forEach(n => pagasSimuladas.add(n));
+
+  let pendentes = listaAtual.filter(d => !pagasSimuladas.has(d.n));
+  let passosFuturos = 0;
+  const maxIteracoes = 20;
+
+  while (pendentes.length > 0 && passosFuturos < maxIteracoes) {
+    passosFuturos++;
+    const infoSem = avancarSemestre(baseSemestre, passosFuturos);
+
+    const elegiveis = pendentes.filter(d => {
+      if (passosFuturos === 1 && d.n === disciplinaReprovada && nomesNaGradeAtual.length === 0) {
+        return false;
+      }
+      return (d.req || []).every(r => pagasSimuladas.has(r));
+    });
+
+    elegiveis.sort((a, b) => {
+      const pesoA = pesosCriticos.get(a.n)?.profundidade || 1;
+      const pesoB = pesosCriticos.get(b.n)?.profundidade || 1;
+      if (pesoB !== pesoA) return pesoB - pesoA;
+      return a.p - b.p;
+    });
+
+    const escolhidasNoSemestre = [];
+    const blocosOcupados = new Set();
+
+    for (const cand of elegiveis) {
+      if (escolhidasNoSemestre.length >= limitePorSemestre) break;
+      if (escolhidasNoSemestre.some(x => x.n === cand.n)) continue;
+
+      const coreqsPendentes = (cand.coreq || [])
+        .map(cNome => pendentes.find(x => x.n === cNome))
+        .filter(Boolean)
+        .filter(cObj => !pagasSimuladas.has(cObj.n) && !escolhidasNoSemestre.some(x => x.n === cObj.n));
+
+      const grupoParaEncaixar = [cand, ...coreqsPendentes];
+
+      if (escolhidasNoSemestre.length + grupoParaEncaixar.length > limitePorSemestre) continue;
+
+      const todosReqOk = grupoParaEncaixar.every(item =>
+        (item.req || []).every(r => pagasSimuladas.has(r))
+      );
+      if (!todosReqOk) continue;
+
+      const blocosGrupo = grupoParaEncaixar.flatMap(item => item.h);
+      const temChoque = blocosGrupo.some(b => blocosOcupados.has(b)) || new Set(blocosGrupo).size !== blocosGrupo.length;
+      if (temChoque) continue;
+
+      grupoParaEncaixar.forEach(item => {
+        escolhidasNoSemestre.push(item);
+        item.h.forEach(b => blocosOcupados.add(b));
+      });
+    }
+
+    if (escolhidasNoSemestre.length === 0) break;
+
+    escolhidasNoSemestre.forEach(item => pagasSimuladas.add(item.n));
+    pendentes = listaAtual.filter(d => !pagasSimuladas.has(d.n));
+
+    semestresTimeline.push({
+      titulo: infoSem.label,
+      atual: false,
+      disciplinas: escolhidasNoSemestre.map(item => ({
+        nome: item.n,
+        nomeBase: item.n,
+        peso: (pesosCriticos.get(item.n)?.profundidade) || 1,
+        reprovadaSim: false
+      }))
+    });
+  }
+
+  const naoConcluidas = listaAtual.filter(d => !concluidas.includes(d.n));
+  let maiorTrilhaCritica = [];
+  naoConcluidas.forEach(d => {
+    const info = pesosCriticos.get(d.n);
+    if (info && info.trilha.length > maiorTrilhaCritica.length) {
+      maiorTrilhaCritica = info.trilha;
+    }
+  });
+
+  const semestreConclusao = passosFuturos === 0 && nomesNaGradeAtual.length === 0
+    ? "Concluído! 🏆"
+    : avancarSemestre(baseSemestre, passosFuturos).label;
+
+  return {
+    totalRestantes: naoConcluidas.length,
+    emCursoCount: nomesNaGradeAtual.length,
+    passosFuturos,
+    semestreBase: `${baseSemestre.ano}.${baseSemestre.semestre}`,
+    semestreConclusao,
+    maiorTrilhaCritica,
+    semestresTimeline,
+    pesosCriticos,
+    nomesNaGradeAtual
+  };
+}
+
+function abrirModalPrevisao() {
+  const modal = document.getElementById("modal-previsao");
+  const selectRep = document.getElementById("sim-reprovacao");
+  if (!modal || !selectRep) return;
+
+  const listaAtual = getDisciplinasAtuais();
+  const pagasSet = new Set(concluidas);
+  const nomesNaGrade = obterDisciplinasEmCursoMapeadas(listaAtual, pagasSet).map(m => m.nome);
+
+  const liberadas = listaAtual
+    .filter(d => !concluidas.includes(d.n) && !nomesNaGrade.includes(d.n) && checarRequisitos(d).liberadaReq)
+    .map(d => d.n);
+
+  let optionsHtml = `<option value="">Nenhuma (cenário ideal de aprovação)</option>`;
+  if (nomesNaGrade.length > 0) {
+    optionsHtml += `<optgroup label="Disciplinas na Grade Atual (Em curso)">`;
+    nomesNaGrade.forEach(n => {
+      optionsHtml += `<option value="${n}">Reprovar: ${n}</option>`;
+    });
+    optionsHtml += `</optgroup>`;
+  }
+  if (liberadas.length > 0) {
+    optionsHtml += `<optgroup label="Próximas Disciplinas Disponíveis">`;
+    liberadas.forEach(n => {
+      optionsHtml += `<option value="${n}">Reprovar: ${n}</option>`;
+    });
+    optionsHtml += `</optgroup>`;
+  }
+
+  selectRep.innerHTML = optionsHtml;
+  modal.classList.remove("oculta");
+  atualizarSimulacaoPrevisao();
+}
+
+function fecharModalPrevisao() {
+  const modal = document.getElementById("modal-previsao");
+  if (modal) modal.classList.add("oculta");
+}
+
+function fecharModalFora(event) {
+  if (event.target && event.target.id === "modal-previsao") {
+    fecharModalPrevisao();
+  }
+}
+
+function atualizarSimulacaoPrevisao() {
+  const selectRep = document.getElementById("sim-reprovacao");
+  const selectLim = document.getElementById("sim-limite");
+  const discReprovada = selectRep ? selectRep.value : "";
+  const limite = selectLim ? parseInt(selectLim.value, 10) : 6;
+
+  const baseline = executarSimulacao("", limite);
+  const cenario = discReprovada ? executarSimulacao(discReprovada, limite) : baseline;
+
+  document.getElementById("kpi-restantes").innerText = cenario.totalRestantes;
+  document.getElementById("kpi-em-curso").innerText = `${cenario.emCursoCount} na grade atual`;
+  document.getElementById("kpi-semestres").innerText = cenario.passosFuturos;
+  document.getElementById("kpi-formatura").innerText = cenario.semestreConclusao;
+  document.getElementById("kpi-semestre-base").innerText = `Base: ${cenario.semestreBase}`;
+  document.getElementById("kpi-gargalos").innerText = cenario.maiorTrilhaCritica.length;
+
+  const banner = document.getElementById("sim-impacto-banner");
+  if (discReprovada) {
+    const diffSemestres = cenario.passosFuturos - baseline.passosFuturos;
+    banner.classList.remove("oculta", "atraso", "absorvido");
+    if (diffSemestres > 0) {
+      banner.classList.add("atraso");
+      banner.innerText = `⚠️ Impacto Crítico: Reprovar "${discReprovada}" atrasa sua formatura em +${diffSemestres} semestre(s) (de ${baseline.semestreConclusao} para ${cenario.semestreConclusao}).`;
+    } else {
+      banner.classList.add("absorvido");
+      banner.innerText = `✅ Sem Atraso Final: Reprovar "${discReprovada}" não altera a previsão de formatura (${cenario.semestreConclusao}), pois o prazo é segurado por outra trilha crítica.`;
+    }
+  } else {
+    banner.classList.add("oculta");
+  }
+
+  const trilhaEl = document.getElementById("critico-trilha");
+  const tamanhoEl = document.getElementById("critico-tamanho");
+  const setEmCurso = new Set(cenario.nomesNaGradeAtual);
+
+  if (cenario.maiorTrilhaCritica.length === 0) {
+    tamanhoEl.innerText = "Curso 100% concluído!";
+    trilhaEl.innerHTML = `<span class="critico-node">🎉 Todas as disciplinas foram concluídas!</span>`;
+  } else {
+    tamanhoEl.innerText = `Cadeia mínima de ${cenario.maiorTrilhaCritica.length} semestre(s)`;
+    trilhaEl.innerHTML = cenario.maiorTrilhaCritica
+      .map((nome, idx) => {
+        const emCurso = setEmCurso.has(nome);
+        const nodeHtml = `<span class="critico-node ${emCurso ? "em-curso" : ""}">${nome}${emCurso ? " (em curso)" : ""}</span>`;
+        return idx < cenario.maiorTrilhaCritica.length - 1
+          ? `${nodeHtml}<span class="critico-arrow">→</span>`
+          : nodeHtml;
+      })
+      .join("");
+  }
+
+  const timelineEl = document.getElementById("timeline-grid");
+  const setCritico = new Set(cenario.maiorTrilhaCritica);
+
+  if (cenario.semestresTimeline.length === 0) {
+    timelineEl.innerHTML = `<p class="section-hint">Nenhuma disciplina pendente para simular.</p>`;
+  } else {
+    timelineEl.innerHTML = cenario.semestresTimeline.map(sem => {
+      const chSemestre = sem.disciplinas.length * 60;
+      const itensHtml = sem.disciplinas.map(item => {
+        const nomeChecagem = item.nomeBase || item.nome;
+        const ehGargalo = setCritico.has(nomeChecagem);
+        const tag = item.reprovadaSim
+          ? `<span class="tag-gargalo" style="background:var(--danger-soft);color:#ef4444;">Reprovada</span>`
+          : ehGargalo
+            ? `<span class="tag-gargalo">Gargalo</span>`
+            : "";
+        return `<li class="semestre-item ${ehGargalo ? "critica" : ""}"><span>${item.nome}</span>${tag}</li>`;
+      }).join("");
+
+      return `
+        <div class="semestre-card ${sem.atual ? "atual" : ""}">
+          <div class="semestre-card-head">
+            <strong>${sem.titulo}</strong>
+            <span>${sem.disciplinas.length} disc. • ~${chSemestre}h</span>
+          </div>
+          <ul class="semestre-lista">${itensHtml}</ul>
+        </div>
+      `;
+    }).join("");
+  }
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") fecharModalPrevisao();
+});
+
+/* ===============================
    ATUALIZAÇÕES DE INTERFACE
 =============================== */
 function atualizarProgresso() {
@@ -555,7 +908,6 @@ function atualizarCelulas() {
     }
   });
 
-  // Atualiza estado visual dos cards
   domMap.forEach((div, d) => {
     const nomeEl = div.querySelector(".disc-nome");
     const reqStatus = checarRequisitos(d);
@@ -791,7 +1143,6 @@ function renderizarListaPeriodos() {
   const listaAtual = getDisciplinasAtuais();
 
   for (let p = 1; p <= maxP; p++) {
-    // Pílula de navegação rápida no cabeçalho
     if (atalhosContainer) {
       const pill = document.createElement("button");
       pill.type = "button";
@@ -879,7 +1230,6 @@ function renderizarListaPeriodos() {
       div.appendChild(infoDiv);
       div.appendChild(btnConcluir);
 
-      // Eventos do Tooltip Customizado
       div.addEventListener("mouseenter", (e) => mostrarTooltip(d, e));
       div.addEventListener("mousemove", (e) => posicionarTooltip(e));
       div.addEventListener("mouseleave", esconderTooltip);
