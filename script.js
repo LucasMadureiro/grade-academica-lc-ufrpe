@@ -12,10 +12,10 @@ const horarios = {
   N34: "20:10–21:50"
 };
 
-const dias = ["Seg","Ter","Qua","Qui","Sex","Sáb"];
+const dias = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 
-/* Banco de Dados Atualizado */
-const disciplinas = [
+/* Banco de Dados LCC (Noite) */
+const disciplinasLCC = [
   // 1º Período
   {p:1, n:"Produção de Textos I", h:["3N12","6N34"], g:1},
   {p:1, n:"Fund. Filosóficos", h:["3N34","5N12"], g:1, equiv:["Fundamento da Educação"]},
@@ -27,33 +27,33 @@ const disciplinas = [
   // 2º Período
   {p:2, n:"Psicologia II", h:["3N34","5N12"], g:1, req:["Psicologia I"], equiv:["Psicologia da Educação II"]},
   {p:2, n:"Educação Brasileira", h:["3N12","6N34"], g:1, equiv:["Estrutura e Funcionamento da Educação Brasileira"]},
-  {p:2, n:"Calculo NI", h:["2N34","4N12"], g:2, equiv:["Cálculo A I"]}, 
-  {p:2, n:"Programação I", h:["2N12","5N34"], g:4, req:["Pensamento Computacional"], equiv:["Introdução a Programação I"]},
+  {p:2, n:"Calculo NI", h:["2N34","4N12"], g:2, equiv:["Cálculo A I", "Cálculo NI"]},
+  {p:2, n:"Programação I", h:["2N12","5N34"], g:4, req:["Pensamento Computacional"], equiv:["Introdução a Programação I", "Introdução à Programação I"]},
   {p:2, n:"Matemática Discreta II", h:["4N34","6N12"], g:2, req:["Matemática Discreta I"]},
   {p:2, n:"Lab Programação I", h:["7M23"], g:4, coreq:["Programação I"]},
 
   // 3º Período
   {p:3, n:"Didática", h:["4N34","6N12"], g:1, equiv:["Didática A"]},
   {p:3, n:"Algoritmos e Estruturas de Dados", h:["3N12","6N34"], g:4, req:["Programação I", "Matemática Discreta I"]},
-  {p:3, n:"Calculo NII", h:["2N34","4N12"], g:2, req:["Calculo NI"]}, 
+  {p:3, n:"Calculo NII", h:["2N34","4N12"], g:2, req:["Calculo NI"], equiv:["Cálculo NII"]},
   {p:3, n:"Circuitos Digitais", h:["3N34","5N12"], g:4},
-  {p:3, n:"Programação II", h:["2N12","5N34"], g:4, req:["Programação I", "Pensamento Computacional"], equiv:["Introdução a Programação II"]},
+  {p:3, n:"Programação II", h:["2N12","5N34"], g:4, req:["Programação I", "Pensamento Computacional"], equiv:["Introdução a Programação II", "Introdução à Programação II"]},
   {p:3, n:"Lab Programação II", h:["7M45"], g:4, coreq:["Programação II"]},
 
   // 4º Período
   {p:4, n:"Metodologia do Ensino", h:["2N12","4N34"], g:1, req:["Didática"]},
-  {p:4, n:"Banco de Dados I", h:["3N34","6N12"], g:5, req:["Algoritmos e Estruturas de Dados", "Programação I", "Programação II"]},
+  {p:4, n:"Banco de Dados I", h:["3N34","6N12"], g:5, req:["Algoritmos e Estruturas de Dados", "Programação I", "Programação II"], equiv:["Banco de Dados S"]},
   {p:4, n:"Teoria da Computação", h:["2N34","5N12"], g:4, req:["Matemática Discreta I", "Matemática Discreta II"], equiv:["Introdução a Teoria da Computação"]},
-  {p:4, n:"Estatística Exploratória I", h:["4N12","6N34"], g:2, req:["Calculo NI", "Calculo NII"]}, 
-  {p:4, n:"Arquitetura de Computadores", h:["3N12","5N34"], g:4, req:["Circuitos Digitais"], equiv:["Infra-estrutura de Hardware"]},
+  {p:4, n:"Estatística Exploratória I", h:["4N12","6N34"], g:2, req:["Calculo NI", "Calculo NII"]},
+  {p:4, n:"Arquitetura de Computadores", h:["3N12","5N34"], g:4, req:["Circuitos Digitais"], equiv:["Infra-estrutura de Hardware", "Arquitetura e Organização de Computadores"]},
   {p:4, n:"Aspectos Humanos", h:["7M23","7M45"], g:3, equiv:["Aspectos Filosóficos e Sociológicos da Informática"]},
 
   // 5º Período
   {p:5, n:"Engenharia de Software", h:["2N34","4N12"], g:5},
-  {p:5, n:"Algebra Linear NI", h:["3N12","6N34"], g:2, equiv:["Álgebra Vetorial e Linear para Computação"]}, 
-  {p:5, n:"Redes", h:["2N12","5N34"], g:5, equiv:["Rede e Sistemas Internet"]},
+  {p:5, n:"Algebra Linear NI", h:["3N12","6N34"], g:2, equiv:["Álgebra Vetorial e Linear para Computação"]},
+  {p:5, n:"Redes", h:["2N12","5N34"], g:5, equiv:["Rede e Sistemas Internet", "Redes de Computadores"]},
   {p:5, n:"Sistemas Operacionais", h:["3N34","5N12"], g:4, req:["Algoritmos e Estruturas de Dados", "Circuitos Digitais", "Arquitetura de Computadores", "Programação I", "Matemática Discreta I"], equiv:["Infra-estrutura de Software"]},
-  {p:5, n:"Metodologia Científica", h:["4N34","6N12"], g:1, equiv:["Métodos de Expressão Técnica e Científico"]},
+  {p:5, n:"Metodologia Científica", h:["4N34","6N12"], g:1, equiv:["Métodos de Expressão Técnica e Científico", "Metodologia Científica Aplicada à Computação"]},
   {p:5, n:"Prática Ensino I", h:["7M23","7M45"], g:1, equiv:["Prática de Ensino de Banco de Dados"]},
 
   // 6º Período
@@ -78,13 +78,64 @@ const disciplinas = [
   {p:9, n:"TCC", h:["7M45"], g:3, req:["Metodologia Científica"]}
 ];
 
-const insignias = [
-  "", 
-  "⛰️", "💧", "⚡", "🌿", "💖", "🔮", "🌋", "🌍", "🏆"
+/* Banco de Dados BCC (Tarde - 1º ao 5º Período) */
+const disciplinasBCC = [
+  // 1º Período
+  {p:1, n:"Matemática Discreta I", h:["4T45","6T23"], g:2},
+  {p:1, n:"Cálculo NI", h:["2T45","4T23"], g:2, equiv:["Calculo NI", "Cálculo A I"]},
+  {p:1, n:"Introdução à Ciência da Computação", h:["3T23","6T45"], g:4},
+  {p:1, n:"Álgebra Vetorial e Linear para Computação", h:["3T45","5T23"], g:2, equiv:["Algebra Linear NI"]},
+  {p:1, n:"Introdução à Programação I", h:["2T23","5T45"], g:4, equiv:["Programação I", "Introdução a Programação I"]},
+
+  // 2º Período
+  {p:2, n:"Matemática Discreta II", h:["4T45","6T23"], g:2},
+  {p:2, n:"Cálculo NII", h:["2T45","4T23"], g:2, equiv:["Calculo NII"]},
+  {p:2, n:"Algoritmos e Estruturas de Dados", h:["3T23","6T45"], g:4},
+  {p:2, n:"Metodologia Científica Aplicada à Computação", h:["3T45","5T23"], g:3, equiv:["Metodologia Científica", "Métodos de Expressão Técnica e Científico"]},
+  {p:2, n:"Introdução à Programação II", h:["2T23","5T45"], g:4, equiv:["Programação II", "Introdução a Programação II"]},
+
+  // 3º Período
+  {p:3, n:"Teoria da Computação", h:["4T45","6T23"], g:4, equiv:["Introdução a Teoria da Computação"]},
+  {p:3, n:"Física Aplicada à Computação", h:["2T45","4T23"], g:2},
+  {p:3, n:"Projeto e Análise de Algoritmos", h:["3T23","6T45"], g:4},
+  {p:3, n:"Circuitos Digitais", h:["3T45","5T23"], g:4},
+  {p:3, n:"Estatística Exploratória I", h:["2T23","5T45"], g:2},
+
+  // 4º Período
+  {p:4, n:"Banco de Dados S", h:["4T45","6T23"], g:5, equiv:["Banco de Dados I"]},
+  {p:4, n:"Engenharia de Software", h:["2T45","4T23"], g:5},
+  {p:4, n:"Redes de Computadores", h:["3T23","6T45"], g:5, equiv:["Redes", "Rede e Sistemas Internet"]},
+  {p:4, n:"Arquitetura e Organização de Computadores", h:["3T45","5T23"], g:4, equiv:["Arquitetura de Computadores", "Infra-estrutura de Hardware"]},
+  {p:4, n:"Paradigmas de Programação", h:["2T23","5T45"], g:4},
+
+  // 5º Período
+  {p:5, n:"Compiladores", h:["4T45","6T23"], g:4},
+  {p:5, n:"Projeto de Desenvolvimento de Software", h:["2T45","4T23"], g:5, equiv:["Projeto Software Educacional"]},
+  {p:5, n:"Sistemas Distribuídos", h:["3T23","6T45"], g:5},
+  {p:5, n:"Sistemas Operacionais", h:["3T45","5T23"], g:4, equiv:["Infra-estrutura de Software"]},
+  {p:5, n:"Inteligência Artificial", h:["2T23","5T45"], g:5, equiv:["Introdução a Inteligência Artificial"]}
 ];
 
+const cursosConfig = {
+  lcc: {
+    sigla: "LCC",
+    titulo: "Disciplinas por Período — LCC (Noite)",
+    maxPeriodos: 9,
+    disciplinas: disciplinasLCC
+  },
+  bcc: {
+    sigla: "BCC",
+    titulo: "Disciplinas por Período — BCC (Tarde)",
+    maxPeriodos: 5,
+    disciplinas: disciplinasBCC
+  }
+};
+
+const todasDisciplinas = [...disciplinasLCC, ...disciplinasBCC];
+const insignias = ["", "⛰️", "💧", "⚡", "🌿", "💖", "🔮", "🌋", "🌍", "🏆"];
+
 /* ===============================
-   CONTROLES DO SISTEMA (TEMA E VERSÃO)
+   CONTROLES DE TEMA, CURSO E MODO
 =============================== */
 const temaSalvo = localStorage.getItem("temaGrade");
 const btnTema = document.getElementById("btn-tema");
@@ -95,46 +146,152 @@ if (temaSalvo === "dark") {
 
 function toggleTema() {
   const isDark = document.body.classList.toggle("dark-mode");
-  if (isDark) {
-    localStorage.setItem("temaGrade", "dark");
-    if (btnTema) btnTema.innerText = "☀️ Modo Claro";
-  } else {
-    localStorage.setItem("temaGrade", "light");
-    if (btnTema) btnTema.innerText = "🌙 Modo Escuro";
-  }
+  localStorage.setItem("temaGrade", isDark ? "dark" : "light");
+  if (btnTema) btnTema.innerText = isDark ? "☀️ Modo Claro" : "🌙 Modo Escuro";
 }
 
-// LÓGICA DE VERSÃO (Guiada vs Livre)
+let cursoAtual = localStorage.getItem("cursoGrade") || "lcc";
+if (!cursosConfig[cursoAtual]) cursoAtual = "lcc";
+
+function getDisciplinasAtuais() {
+  return cursosConfig[cursoAtual].disciplinas;
+}
+
+function getMaxPeriodosAtuais() {
+  return cursosConfig[cursoAtual].maxPeriodos;
+}
+
+if (localStorage.getItem("minhasConcluidas") && !localStorage.getItem("minhasConcluidas_lcc")) {
+  localStorage.setItem("minhasConcluidas_lcc", localStorage.getItem("minhasConcluidas"));
+}
+
+function carregarConcluidasCurso(curso = cursoAtual) {
+  return JSON.parse(localStorage.getItem(`minhasConcluidas_${curso}`)) || [];
+}
+
+function salvarConcluidasCurso(lista = concluidas, curso = cursoAtual) {
+  localStorage.setItem(`minhasConcluidas_${curso}`, JSON.stringify(lista));
+}
+
+/* ===============================
+   SINCRONIZAÇÃO DE EQUIVALÊNCIAS
+=============================== */
+function normalizarNome(str) {
+  return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+function saoEquivalentes(discA, discB) {
+  const nomeA = normalizarNome(discA.n);
+  const nomeB = normalizarNome(discB.n);
+  if (nomeA === nomeB) return true;
+
+  const equivA = (discA.equiv || []).map(normalizarNome);
+  const equivB = (discB.equiv || []).map(normalizarNome);
+  return equivA.includes(nomeB) || equivB.includes(nomeA) || equivA.some(eq => equivB.includes(eq));
+}
+
+function obterNomesEquivalentesOutroCurso(disciplina, cursoOrigem = cursoAtual) {
+  const cursoDestino = cursoOrigem === "lcc" ? "bcc" : "lcc";
+  return cursosConfig[cursoDestino].disciplinas
+    .filter(dDest => saoEquivalentes(disciplina, dDest))
+    .map(d => d.n);
+}
+
+function sincronizarEquivalencia(disciplinaOrigem, isConcluida, cursoOrigem = cursoAtual) {
+  const cursoDestino = cursoOrigem === "lcc" ? "bcc" : "lcc";
+  const listaDestino = cursosConfig[cursoDestino].disciplinas;
+  let concluidasDestino = carregarConcluidasCurso(cursoDestino);
+  let alterouDestino = false;
+  let alterouGrade = false;
+
+  const equivalentesNoDestino = listaDestino.filter(dDest => saoEquivalentes(disciplinaOrigem, dDest));
+
+  equivalentesNoDestino.forEach(dDest => {
+    const idx = concluidasDestino.indexOf(dDest.n);
+    if (isConcluida) {
+      if (idx === -1) {
+        concluidasDestino.push(dDest.n);
+        alterouDestino = true;
+      }
+      dDest.h.forEach(b => {
+        if (usadas[b] === dDest.n) {
+          delete usadas[b];
+          alterouGrade = true;
+        }
+      });
+    } else if (idx > -1) {
+      concluidasDestino.splice(idx, 1);
+      alterouDestino = true;
+    }
+  });
+
+  if (alterouDestino) salvarConcluidasCurso(concluidasDestino, cursoDestino);
+  if (alterouGrade) localStorage.setItem("minhaGrade", JSON.stringify(usadas));
+
+  return equivalentesNoDestino.map(d => d.n);
+}
+
+function sincronizarBaseInicial() {
+  ["lcc", "bcc"].forEach(curso => {
+    const concluidasSalvas = carregarConcluidasCurso(curso);
+    const listaCurso = cursosConfig[curso].disciplinas;
+    concluidasSalvas.forEach(nome => {
+      const discObj = listaCurso.find(d => d.n === nome);
+      if (discObj) sincronizarEquivalencia(discObj, true, curso);
+    });
+  });
+}
+
+function aplicarInterfaceCurso() {
+  const segLcc = document.getElementById("seg-lcc");
+  const segBcc = document.getElementById("seg-bcc");
+  const tituloCurso = document.getElementById("titulo-curso");
+
+  if (segLcc) segLcc.classList.toggle("active", cursoAtual === "lcc");
+  if (segBcc) segBcc.classList.toggle("active", cursoAtual === "bcc");
+  if (tituloCurso) tituloCurso.innerText = cursosConfig[cursoAtual].titulo;
+}
+
+function selecionarCurso(novoCurso) {
+  if (cursoAtual === novoCurso || !cursosConfig[novoCurso]) return;
+  cursoAtual = novoCurso;
+  localStorage.setItem("cursoGrade", cursoAtual);
+  concluidas = carregarConcluidasCurso();
+
+  aplicarInterfaceCurso();
+  renderizarListaPeriodos();
+  atualizarCelulas();
+  atualizarProgresso();
+
+  const nomeCurso = cursoAtual === "bcc" ? "BCC (Tarde - 1º ao 5º período)" : "LCC (Noite - 1º ao 9º período)";
+  mostrarAlerta(`Curso alterado para ${nomeCurso}.`, "sucesso");
+}
+
 let modoLivre = localStorage.getItem("modoLivre") === "true";
 
 function aplicarInterfaceVersao() {
-  const btnVersao = document.getElementById("btn-versao");
+  const segGuiado = document.getElementById("seg-guiado");
+  const segLivre = document.getElementById("seg-livre");
   const btnAuto = document.getElementById("btn-auto");
-  
-  if (modoLivre) {
-    btnVersao.innerText = "🎈 Modo: Livre";
-    btnVersao.classList.add("modo-livre");
-    btnAuto.classList.add("oculta-btn"); // Esconde o botão auto-completar
-  } else {
-    btnVersao.innerText = "🎯 Modo: Guiado";
-    btnVersao.classList.remove("modo-livre");
-    btnAuto.classList.remove("oculta-btn");
-  }
+
+  if (segGuiado) segGuiado.classList.toggle("active", !modoLivre);
+  if (segLivre) segLivre.classList.toggle("active", modoLivre);
+  if (btnAuto) btnAuto.classList.toggle("oculta-btn", modoLivre);
 }
 
-function toggleVersao() {
-  modoLivre = !modoLivre;
+function selecionarModo(livre) {
+  if (modoLivre === livre) return;
+  modoLivre = livre;
   localStorage.setItem("modoLivre", modoLivre);
   aplicarInterfaceVersao();
-  
-  // Re-desenha a interface para colocar ou tirar os cadeados
+
   renderizarListaPeriodos();
   atualizarCelulas();
-  
-  if(modoLivre) {
-    mostrarAlerta("Modo Livre ativado: Pré-requisitos e bloqueios desativados.", "sucesso");
+
+  if (modoLivre) {
+    mostrarAlerta("Modo Livre ativado: Pré-requisitos desativados.", "sucesso");
   } else {
-    mostrarAlerta("Modo Guiado ativado: O sistema aplicará regras de pré-requisitos.", "sucesso");
+    mostrarAlerta("Modo Guiado ativado: Regras de pré-requisitos ativas.", "sucesso");
   }
 }
 
@@ -142,37 +299,139 @@ let alertaTimeout;
 function mostrarAlerta(mensagem, tipo = "erro") {
   const alertaDiv = document.getElementById("alerta");
   alertaDiv.innerText = mensagem;
-  
-  if (tipo === "sucesso") alertaDiv.classList.add("sucesso");
-  else alertaDiv.classList.remove("sucesso");
-
+  alertaDiv.classList.toggle("sucesso", tipo === "sucesso");
   alertaDiv.classList.remove("oculta");
+
   clearTimeout(alertaTimeout);
-  alertaTimeout = setTimeout(() => { alertaDiv.classList.add("oculta"); }, 3500);
+  alertaTimeout = setTimeout(() => alertaDiv.classList.add("oculta"), 3500);
 }
 
 /* ===============================
-   ESTADO E LOCALSTORAGE
+   ESTADO E CONSTRUÇÃO DA TABELA
 =============================== */
 let usadas = JSON.parse(localStorage.getItem("minhaGrade")) || {};
-let concluidas = JSON.parse(localStorage.getItem("minhasConcluidas")) || []; 
-let atividades = JSON.parse(localStorage.getItem("minhasAtividades")) || {}; 
+sincronizarBaseInicial();
+let concluidas = carregarConcluidasCurso();
+let atividades = JSON.parse(localStorage.getItem("minhasAtividades")) || {};
 
-const grade = document.getElementById("grade");
-const domMap = new Map(); 
+const gradeBody = document.querySelector("#grade tbody");
+const domMap = new Map();
 
-// Cria as linhas vazias da tabela
-ordemHorarios.forEach(codigo => {
-  const tr = grade.insertRow();
-  tr.insertCell().innerText = horarios[codigo];
-  dias.forEach(() => tr.insertCell());
+// Cria as 6 linhas da tabela com coluna de Turno mesclada (rowSpan = 2)
+ordemHorarios.forEach((codigo, idx) => {
+  const tr = gradeBody.insertRow();
+
+  if (idx === 0) {
+    const tdTurno = tr.insertCell();
+    tdTurno.rowSpan = 2;
+    tdTurno.className = "turno-cell turno-manha";
+    tdTurno.innerText = "Manhã";
+  } else if (idx === 2) {
+    const tdTurno = tr.insertCell();
+    tdTurno.rowSpan = 2;
+    tdTurno.className = "turno-cell turno-tarde";
+    tdTurno.innerText = "Tarde";
+  } else if (idx === 4) {
+    const tdTurno = tr.insertCell();
+    tdTurno.rowSpan = 2;
+    tdTurno.className = "turno-cell turno-noite";
+    tdTurno.innerText = "Noite";
+  }
+
+  const tdHorario = tr.insertCell();
+  tdHorario.className = "horario-cell";
+  tdHorario.innerHTML = `${horarios[codigo]}<small>${codigo}</small>`;
+
+  dias.forEach((_, diaIdx) => {
+    const td = tr.insertCell();
+    td.dataset.bloco = `${diaIdx + 2}${codigo}`;
+  });
 });
+
+/* ===============================
+   TOOLTIP CUSTOMIZADO FLUTUANTE
+=============================== */
+const tooltipEl = document.getElementById("custom-tooltip");
+
+function mostrarTooltip(d, event) {
+  if (!tooltipEl) return;
+
+  const ch = d.h.length * 30;
+  const outroCursoSigla = cursoAtual === "lcc" ? "BCC" : "LCC";
+  const equivs = obterNomesEquivalentesOutroCurso(d);
+
+  let html = `
+    <div class="tt-header">
+      <div class="tt-title">${d.n}</div>
+      <div class="tt-meta">${d.p}º Período • ${ch}h (${d.h.join(" / ")})</div>
+    </div>
+  `;
+
+  if (d.req && d.req.length > 0) {
+    const tags = d.req.map(r => {
+      const pago = concluidas.includes(r);
+      return `<span class="tt-tag ${pago ? "ok" : ""}">${pago ? "✔ " : ""}${r}</span>`;
+    }).join("");
+    html += `
+      <div class="tt-section">
+        <span class="tt-label req">🔒 Pré-requisitos</span>
+        <div class="tt-tags">${tags}</div>
+      </div>
+    `;
+  }
+
+  if (d.coreq && d.coreq.length > 0) {
+    const tags = d.coreq.map(c => `<span class="tt-tag">${c}</span>`).join("");
+    html += `
+      <div class="tt-section">
+        <span class="tt-label coreq">🔗 Correquisitos</span>
+        <div class="tt-tags">${tags}</div>
+      </div>
+    `;
+  }
+
+  if (equivs.length > 0) {
+    const tags = equivs.map(eq => `<span class="tt-tag ok">${eq}</span>`).join("");
+    html += `
+      <div class="tt-section">
+        <span class="tt-label equiv">🔄 Equivalente no ${outroCursoSigla}</span>
+        <div class="tt-tags">${tags}</div>
+      </div>
+    `;
+  }
+
+  tooltipEl.innerHTML = html;
+  tooltipEl.classList.remove("oculta");
+  posicionarTooltip(event);
+}
+
+function posicionarTooltip(event) {
+  if (!tooltipEl || tooltipEl.classList.contains("oculta")) return;
+  const offset = 14;
+  const rect = tooltipEl.getBoundingClientRect();
+
+  let left = event.clientX + offset;
+  let top = event.clientY + offset;
+
+  if (left + rect.width > window.innerWidth - 12) {
+    left = event.clientX - rect.width - offset;
+  }
+  if (top + rect.height > window.innerHeight - 12) {
+    top = event.clientY - rect.height - offset;
+  }
+
+  tooltipEl.style.left = `${Math.max(12, left)}px`;
+  tooltipEl.style.top = `${Math.max(12, top)}px`;
+}
+
+function esconderTooltip() {
+  if (tooltipEl) tooltipEl.classList.add("oculta");
+}
 
 /* ===============================
    MOTOR DE PRÉ-REQUISITOS
 =============================== */
 function checarRequisitos(d) {
-  // Se o usuário escolheu a Versão 1 (Modo Livre), o sistema libera tudo automaticamente!
   if (modoLivre) {
     return { liberadaReq: true, liberadaCoreq: true, liberadaTotal: true, msgErro: "" };
   }
@@ -188,7 +447,7 @@ function checarRequisitos(d) {
 
   if (d.coreq && !d.coreq.every(c => concluidas.includes(c) || Object.values(usadas).includes(c))) {
     liberadaCoreq = false;
-    if (!msgErro) msgErro = `🔗 Bloqueado! Você precisa cursar junto (ou ter pago): ${d.coreq.join(" e ")}`;
+    if (!msgErro) msgErro = `🔗 Bloqueado! Curse junto (ou conclua antes): ${d.coreq.join(" e ")}`;
   }
 
   return { liberadaReq, liberadaCoreq, liberadaTotal: liberadaReq && liberadaCoreq, msgErro };
@@ -198,29 +457,30 @@ function checarRequisitos(d) {
    ATUALIZAÇÕES DE INTERFACE
 =============================== */
 function atualizarProgresso() {
-  const total = disciplinas.length;
-  const feitas = concluidas.length;
+  const listaAtual = getDisciplinasAtuais();
+  const total = listaAtual.length;
+  const feitas = concluidas.filter(nome => listaAtual.some(d => d.n === nome)).length;
   const porcentagem = Math.round((feitas / total) * 100) || 0;
-  
+
   const barra = document.getElementById("barra-progresso");
   barra.style.width = `${porcentagem}%`;
-  barra.innerText = `${porcentagem}%`;
+  barra.innerText = `${porcentagem}% (${feitas}/${total})`;
 }
 
 function atualizarInsignias() {
-  for (let p = 1; p <= 9; p++) {
-    const materiasDoPeriodo = disciplinas.filter(d => d.p === p);
-    const periodoCompleto = materiasDoPeriodo.every(d => concluidas.includes(d.n));
-    
+  const maxP = getMaxPeriodosAtuais();
+  const listaAtual = getDisciplinasAtuais();
+
+  for (let p = 1; p <= maxP; p++) {
+    const materiasDoPeriodo = listaAtual.filter(d => d.p === p);
+    const periodoCompleto = materiasDoPeriodo.length > 0 && materiasDoPeriodo.every(d => concluidas.includes(d.n));
+
     const insigniaEl = document.getElementById(`insignia-p${p}`);
     if (insigniaEl) {
-      if (periodoCompleto) {
-        insigniaEl.classList.add("conquistada");
-        insigniaEl.title = "Ginásio Derrotado! Você completou este período.";
-      } else {
-        insigniaEl.classList.remove("conquistada");
-        insigniaEl.title = "Complete todas as matérias para ganhar esta insígnia.";
-      }
+      insigniaEl.classList.toggle("conquistada", periodoCompleto);
+      insigniaEl.title = periodoCompleto
+        ? "Período 100% concluído!"
+        : "Conclua todas as disciplinas deste período para desbloquear.";
     }
   }
 }
@@ -229,90 +489,122 @@ function atualizarContador() {
   const disciplinasUnicas = new Set(Object.values(usadas));
   document.getElementById("contador").innerText = disciplinasUnicas.size;
   const totalHoras = Object.keys(usadas).length * 2;
-  document.getElementById("carga-horaria").innerText = `${totalHoras}h`;
+  document.getElementById("carga-horaria").innerText = `${totalHoras}h/sem`;
+}
+
+function removerDisciplinaDaGradePorNome(nome) {
+  let removeu = false;
+  for (const bloco in usadas) {
+    if (usadas[bloco] === nome) {
+      delete usadas[bloco];
+      removeu = true;
+    }
+  }
+  if (removeu) {
+    localStorage.setItem("minhaGrade", JSON.stringify(usadas));
+    atualizarCelulas();
+    atualizarContador();
+  }
 }
 
 function atualizarCelulas() {
-  for(let i=1; i<grade.rows.length; i++){
-    for(let j=1; j<grade.rows[i].cells.length; j++){
-      grade.rows[i].cells[j].innerText = "";
-      grade.rows[i].cells[j].className = "";
-    }
-  }
+  const celulasGrade = gradeBody.querySelectorAll("td[data-bloco]");
 
-  for(let bloco in usadas){
-    const nome = usadas[bloco];
-    const dia = parseInt(bloco[0]) - 2;
-    const turno = bloco.slice(1);
-    const linha = ordemHorarios.indexOf(turno);
-    if (linha !== -1 && dia >= 0 && dia <= 5) {
-      const celula = grade.rows[linha + 1].cells[dia + 1];
-      celula.innerText = nome;
-      const dObj = disciplinas.find(d => d.n === nome);
-      const classeGrupo = dObj ? `grupo-${dObj.g}` : "";
-      celula.className = `ocupado ${classeGrupo}`;
-    }
-  }
+  celulasGrade.forEach(celula => {
+    const bloco = celula.dataset.bloco;
+    celula.innerHTML = "";
+    celula.className = "";
 
-  for(let bloco in atividades){
-    const texto = atividades[bloco];
-    const dia = parseInt(bloco[0]) - 2;
-    const turno = bloco.slice(1);
-    const linha = ordemHorarios.indexOf(turno);
-    if (linha !== -1 && dia >=0 && dia <=5){
-      const celula = grade.rows[linha +1].cells[dia+1];
-      celula.innerText = texto;
-      celula.className = "atividade";
-    }
-  }
-  
-  // Atualiza visual de bloqueio na lista
-  document.querySelectorAll('.disciplina').forEach(div => {
-    const spanMat = div.querySelector('span:not(.btn-concluir)');
-    let nomeMat = spanMat.innerText.split(' (')[0].replace('🔒 ', '').trim();
-    const d = disciplinas.find(disc => disc.n === nomeMat);
-    
-    if(d) {
-        const reqStatus = checarRequisitos(d);
-        const isEAD = d.h.some(b => b.startsWith("7") || b.startsWith("EAD"));
-        const horariosTxt = d.h.join(" / ");
-        
-        if(!reqStatus.liberadaTotal && !concluidas.includes(d.n)) {
-            div.classList.add("bloqueada");
-            spanMat.innerHTML = `<span class="icone-cadeado">🔒</span> ${d.n} (${horariosTxt})${isEAD ? " (EAD)" : ""}`;
-        } else {
-            div.classList.remove("bloqueada");
-            spanMat.innerHTML = `${d.n} (${horariosTxt})${isEAD ? " (EAD)" : ""}`;
-        }
-        
-        const taSelecionada = d.h.every(b => usadas[b] === d.n);
-        if(taSelecionada && !concluidas.includes(d.n)) {
-            div.classList.add("selecionada");
-        } else {
-            div.classList.remove("selecionada");
-        }
+    if (usadas[bloco]) {
+      const nome = usadas[bloco];
+      const dObj = getDisciplinasAtuais().find(d => d.n === nome && d.h.includes(bloco))
+                || todasDisciplinas.find(d => d.n === nome);
+      const classeGrupo = dObj ? `grupo-${dObj.g}` : "grupo-4";
+
+      const divBloco = document.createElement("div");
+      divBloco.className = `celula-bloco ${classeGrupo}`;
+      divBloco.innerHTML = `
+        <span>${nome}</span>
+        <span class="bloco-codigo">${bloco}</span>
+      `;
+
+      const btnX = document.createElement("button");
+      btnX.type = "button";
+      btnX.className = "btn-remover-bloco";
+      btnX.innerHTML = "×";
+      btnX.title = "Remover disciplina da grade";
+      btnX.onclick = (e) => {
+        e.stopPropagation();
+        removerDisciplinaDaGradePorNome(nome);
+      };
+
+      divBloco.appendChild(btnX);
+      celula.appendChild(divBloco);
+    } else if (atividades[bloco]) {
+      const divAtiv = document.createElement("div");
+      divAtiv.className = "celula-bloco atividade-extra";
+      divAtiv.innerHTML = `
+        <span>${atividades[bloco]}</span>
+        <span class="bloco-codigo">Extra • ${bloco}</span>
+      `;
+      divAtiv.onclick = () => editarAtividade(bloco);
+      celula.appendChild(divAtiv);
+    } else {
+      celula.className = "celula-vazia";
+      celula.onclick = () => editarAtividade(bloco);
     }
   });
+
+  // Atualiza estado visual dos cards
+  domMap.forEach((div, d) => {
+    const nomeEl = div.querySelector(".disc-nome");
+    const reqStatus = checarRequisitos(d);
+    const jaConcluida = concluidas.includes(d.n);
+    const taSelecionada = d.h.every(b => usadas[b] === d.n);
+
+    if (!reqStatus.liberadaTotal && !jaConcluida) {
+      div.classList.add("bloqueada");
+      nomeEl.innerText = `🔒 ${d.n}`;
+    } else {
+      div.classList.remove("bloqueada");
+      nomeEl.innerText = d.n;
+    }
+
+    div.classList.toggle("selecionada", taSelecionada && !jaConcluida);
+  });
+}
+
+function editarAtividade(codigo) {
+  if (usadas[codigo]) return;
+  const atual = atividades[codigo] || "";
+  const texto = prompt(`Atividade extra para ${codigo} (deixe vazio para remover):`, atual);
+  if (texto === null) return;
+  if (texto.trim() === "") delete atividades[codigo];
+  else atividades[codigo] = texto.trim();
+  localStorage.setItem("minhasAtividades", JSON.stringify(atividades));
+  atualizarCelulas();
 }
 
 /* ===============================
    ALGORITMO AUTO-COMPLETAR
 =============================== */
 function gerarGradeAutomatica() {
-  if(!confirm("O sistema vai preencher seus horários livres com as matérias disponíveis, priorizando cronologicamente os primeiros períodos.\n\nDeseja continuar?")) {
+  const sigla = cursosConfig[cursoAtual].sigla;
+  if (!confirm(`Preencher horários livres com as disciplinas disponíveis de ${sigla}, priorizando os primeiros períodos?`)) {
     return;
   }
+
   let adicionadas = 0;
-  for (let p = 1; p <= 9; p++) {
-    const disciplinasPeriodo = disciplinas.filter(d => d.p === p);
+  const maxP = getMaxPeriodosAtuais();
+  const listaAtual = getDisciplinasAtuais();
+
+  for (let p = 1; p <= maxP; p++) {
+    const disciplinasPeriodo = listaAtual.filter(d => d.p === p);
     for (const d of disciplinasPeriodo) {
       if (concluidas.includes(d.n)) continue;
-      const jaNaGrade = d.h.every(b => usadas[b] === d.n);
-      if (jaNaGrade) continue;
-      const status = checarRequisitos(d);
-      if (!status.liberadaTotal) continue;
-      const temConflito = d.h.some(b => usadas[b]);
-      if (temConflito) continue;
+      if (d.h.every(b => usadas[b] === d.n)) continue;
+      if (!checarRequisitos(d).liberadaTotal) continue;
+      if (d.h.some(b => usadas[b] || atividades[b])) continue;
 
       d.h.forEach(b => usadas[b] = d.n);
       adicionadas++;
@@ -321,62 +613,67 @@ function gerarGradeAutomatica() {
 
   if (adicionadas > 0) {
     localStorage.setItem("minhaGrade", JSON.stringify(usadas));
-    atualizarCelulas(); 
+    atualizarCelulas();
     atualizarContador();
-    mostrarAlerta(`✨ Mágica feita! ${adicionadas} nova(s) matéria(s) encaixada(s) na sua grade.`, "sucesso");
+    mostrarAlerta(`✨ ${adicionadas} disciplina(s) encaixada(s) na sua grade!`, "sucesso");
   } else {
-    mostrarAlerta("Não foi possível encaixar nenhuma matéria. Sua grade está cheia ou faltam pré-requisitos!");
+    mostrarAlerta("Nenhuma disciplina pôde ser encaixada (horários ocupados ou pré-requisitos pendentes).");
   }
 }
 
 /* ===============================
-   LÓGICA DOS BOTÕES
+   AÇÕES DOS BOTÕES DA GRADE
 =============================== */
 function limparMaterias() {
-  if(confirm("Remover apenas as matérias selecionadas na grade?")) {
-    usadas = {}; localStorage.removeItem("minhaGrade");
-    atualizarCelulas(); atualizarContador();
+  if (confirm("Remover apenas as disciplinas selecionadas na grade?")) {
+    usadas = {};
+    localStorage.removeItem("minhaGrade");
+    atualizarCelulas();
+    atualizarContador();
   }
 }
 
 function limparExtras() {
-  if(confirm("Remover apenas suas atividades extras manuais?")) {
-    atividades = {}; localStorage.removeItem("minhasAtividades");
+  if (confirm("Remover apenas as atividades extras manuais?")) {
+    atividades = {};
+    localStorage.removeItem("minhasAtividades");
     atualizarCelulas();
   }
 }
 
 function limparTudo() {
-  if(confirm("ATENÇÃO: Isso apagará toda a sua grade, progresso e atividades extras da semana. Deseja continuar?")) {
-    usadas = {}; 
-    atividades = {}; 
-    concluidas = []; // Zera a memória de matérias pagas
-    
+  if (confirm("ATENÇÃO: Isso apagará toda a grade, atividades extras e o progresso concluído (LCC e BCC). Continuar?")) {
+    usadas = {};
+    atividades = {};
+    concluidas = [];
+
     localStorage.removeItem("minhaGrade");
     localStorage.removeItem("minhasAtividades");
-    localStorage.removeItem("minhasConcluidas"); 
-    
-    // A CORREÇÃO: Força o sistema a reconstruir a lista do zero
-    renderizarListaPeriodos(); 
-    
-    atualizarCelulas(); 
+    localStorage.removeItem("minhasConcluidas");
+    localStorage.removeItem("minhasConcluidas_lcc");
+    localStorage.removeItem("minhasConcluidas_bcc");
+
+    renderizarListaPeriodos();
+    atualizarCelulas();
     atualizarContador();
-    atualizarProgresso(); 
+    atualizarProgresso();
   }
 }
 
 function baixarGrade() {
   const btnBaixar = document.getElementById("btn-baixar");
+  const tabelaGrade = document.getElementById("grade");
   if (btnBaixar) btnBaixar.innerText = "⏳ Gerando...";
-  html2canvas(grade, {
-    backgroundColor: document.body.classList.contains("dark-mode") ? "#1e1e1e" : "#ffffff",
+
+  html2canvas(tabelaGrade, {
+    backgroundColor: document.body.classList.contains("dark-mode") ? "#111827" : "#ffffff",
     scale: 2
   }).then(canvas => {
     const link = document.createElement("a");
-    link.download = "minha-grade.png";
+    link.download = `grade-ufrpe-${cursoAtual}.png`;
     link.href = canvas.toDataURL("image/png");
     link.click();
-    if (btnBaixar) btnBaixar.innerText = "📸 Baixar Grade";
+    if (btnBaixar) btnBaixar.innerText = "📸 Baixar PNG";
   });
 }
 
@@ -391,190 +688,228 @@ function toggleDisciplina(d, elemento, silencioso = false) {
 
   if (!jaSelecionada && !status.liberadaTotal) {
     if (!silencioso) {
-        mostrarAlerta(status.msgErro);
-        elemento.classList.add("conflito");
-        setTimeout(() => elemento.classList.remove("conflito"), 400); 
+      mostrarAlerta(status.msgErro);
+      elemento.classList.add("conflito");
+      setTimeout(() => elemento.classList.remove("conflito"), 350);
     }
     return false;
   }
 
-  if(jaSelecionada) {
+  if (jaSelecionada) {
     d.h.forEach(b => delete usadas[b]);
-    elemento.classList.remove("selecionada");
   } else {
-    for(const b of d.h){
-      if(usadas[b]){
-        if(!silencioso) {
-          mostrarAlerta(`Conflito! A disciplina ${usadas[b]} já ocupa este horário.`);
+    for (const b of d.h) {
+      if (usadas[b]) {
+        if (!silencioso) {
+          mostrarAlerta(`Conflito! "${usadas[b]}" já ocupa o horário ${b}.`);
           elemento.classList.add("conflito");
-          setTimeout(() => elemento.classList.remove("conflito"), 400); 
+          setTimeout(() => elemento.classList.remove("conflito"), 350);
         }
-        return false; 
+        return false;
       }
     }
     d.h.forEach(b => usadas[b] = d.n);
-    elemento.classList.add("selecionada");
   }
 
   localStorage.setItem("minhaGrade", JSON.stringify(usadas));
-  atualizarCelulas(); atualizarContador();
-  return true; 
-}
-
-for(let i=1; i<grade.rows.length; i++){
-  for(let j=1; j<grade.rows[i].cells.length; j++){
-    const celula = grade.rows[i].cells[j];
-    celula.onclick = () => {
-      if(celula.classList.contains("ocupado")) return; 
-      const codigo = `${j+1}${ordemHorarios[i-1]}`;
-      const atual = atividades[codigo] || "";
-      const texto = prompt("O que você quer marcar aqui?", atual);
-      if(texto === null) return; 
-      if(texto.trim() === "") delete atividades[codigo];
-      else atividades[codigo] = texto.trim();
-      localStorage.setItem("minhasAtividades", JSON.stringify(atividades));
-      atualizarCelulas();
-    }
-  }
+  atualizarCelulas();
+  atualizarContador();
+  return true;
 }
 
 function toggleConcluida(d, elemento, event) {
-  event.stopPropagation(); 
+  event.stopPropagation();
   const status = checarRequisitos(d);
 
   if (!concluidas.includes(d.n) && !status.liberadaReq) {
-    mostrarAlerta(`🔒 Você não pode concluir sem antes pagar: ${d.req.join(" e ")}`);
+    mostrarAlerta(`🔒 Conclua primeiro os pré-requisitos: ${d.req.join(" e ")}`);
     return;
   }
 
   const index = concluidas.indexOf(d.n);
+  const outroCursoSigla = cursoAtual === "lcc" ? "BCC" : "LCC";
+  let equivalentesSincronizadas = [];
+
   if (index > -1) {
     concluidas.splice(index, 1);
     elemento.classList.remove("concluida");
+    equivalentesSincronizadas = sincronizarEquivalencia(d, false);
   } else {
     if (elemento.classList.contains("selecionada")) {
       d.h.forEach(b => delete usadas[b]);
       elemento.classList.remove("selecionada");
       localStorage.setItem("minhaGrade", JSON.stringify(usadas));
-      atualizarContador();
     }
     concluidas.push(d.n);
     elemento.classList.add("concluida");
-    elemento.classList.remove("bloqueada"); 
+    elemento.classList.remove("bloqueada");
+    equivalentesSincronizadas = sincronizarEquivalencia(d, true);
   }
-  
-  localStorage.setItem("minhasConcluidas", JSON.stringify(concluidas));
-  atualizarCelulas(); atualizarProgresso(); atualizarInsignias(); 
+
+  salvarConcluidasCurso();
+  atualizarCelulas();
+  atualizarContador();
+  atualizarProgresso();
+  atualizarInsignias();
+
+  if (equivalentesSincronizadas.length > 0) {
+    const acaoTxt = index > -1 ? "desmarcada" : "sincronizada";
+    mostrarAlerta(`🔄 Equivalência ${acaoTxt} no ${outroCursoSigla}: ${equivalentesSincronizadas.join(", ")}`, "sucesso");
+  }
 }
 
 function acaoPeriodo(p, acao) {
   let conflitos = 0;
-  disciplinas.filter(d => d.p === p).forEach(d => {
+  getDisciplinasAtuais().filter(d => d.p === p).forEach(d => {
     const el = domMap.get(d);
-    if (el.classList.contains("concluida")) return;
+    if (!el || el.classList.contains("concluida")) return;
     const jaSelecionada = el.classList.contains("selecionada");
+
     if (acao === "selecionar" && !jaSelecionada) {
-      const sucesso = toggleDisciplina(d, el, true);
-      if (!sucesso) conflitos++;
+      if (!toggleDisciplina(d, el, true)) conflitos++;
     } else if (acao === "limpar" && jaSelecionada) {
       toggleDisciplina(d, el, true);
     }
   });
+
   if (acao === "selecionar" && conflitos > 0) {
-    mostrarAlerta(`${conflitos} disciplina(s) ignorada(s) por conflito de horário ou bloqueio.`);
+    mostrarAlerta(`${conflitos} disciplina(s) ignorada(s) por conflito de horário ou pré-requisito.`);
   }
 }
 
 /* ===============================
-   MONTAR A INTERFACE DOS PERÍODOS
+   RENDERIZAÇÃO DOS PERÍODOS E PÍLULAS
 =============================== */
 function renderizarListaPeriodos() {
   const container = document.getElementById("periodos");
-  container.innerHTML = ""; // Limpa a tela para redesenhar
+  const atalhosContainer = document.getElementById("atalhos-periodos");
+  container.innerHTML = "";
+  if (atalhosContainer) atalhosContainer.innerHTML = "";
   domMap.clear();
 
-  for(let p=1; p<=9; p++){
+  const maxP = getMaxPeriodosAtuais();
+  const listaAtual = getDisciplinasAtuais();
+
+  for (let p = 1; p <= maxP; p++) {
+    // Pílula de navegação rápida no cabeçalho
+    if (atalhosContainer) {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = "pill-periodo";
+      pill.innerText = `${p}º Período`;
+      pill.onclick = () => {
+        const colAlvo = document.getElementById(`col-periodo-${p}`);
+        if (colAlvo) colAlvo.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+      };
+      atalhosContainer.appendChild(pill);
+    }
+
     const divPeriodo = document.createElement("div");
     divPeriodo.className = "periodo";
+    divPeriodo.id = `col-periodo-${p}`;
+
+    const topo = document.createElement("div");
+    topo.className = "periodo-topo";
 
     const titulo = document.createElement("h3");
     titulo.innerHTML = `${p}º Período <span class="insignia" id="insignia-p${p}">${insignias[p]}</span>`;
-    divPeriodo.appendChild(titulo);
 
     const divControles = document.createElement("div");
     divControles.className = "botoes-periodo";
-    
+
     const btnSelecionar = document.createElement("button");
+    btnSelecionar.type = "button";
     btnSelecionar.className = "btn-mini";
-    btnSelecionar.innerText = "+ Selecionar";
+    btnSelecionar.innerText = "+ Todos";
     btnSelecionar.onclick = () => acaoPeriodo(p, "selecionar");
 
     const btnLimpar = document.createElement("button");
+    btnLimpar.type = "button";
     btnLimpar.className = "btn-mini";
     btnLimpar.innerText = "- Limpar";
     btnLimpar.onclick = () => acaoPeriodo(p, "limpar");
 
     divControles.appendChild(btnSelecionar);
     divControles.appendChild(btnLimpar);
-    divPeriodo.appendChild(divControles);
+    topo.appendChild(titulo);
+    topo.appendChild(divControles);
+    divPeriodo.appendChild(topo);
 
-    disciplinas.filter(d => d.p === p).forEach(d => {
+    listaAtual.filter(d => d.p === p).forEach(d => {
       const div = document.createElement("div");
       div.className = `disciplina grupo-${d.g}`;
 
-      const horariosTxt = d.h.join(" / ");
       const isEAD = d.h.some(b => b.startsWith("7") || b.startsWith("EAD"));
-      
-      let tooltip = d.n;
-      if (!modoLivre && d.req) tooltip += `\n🔒 Requer: ${d.req.join(", ")}`;
-      if (!modoLivre && d.coreq) tooltip += `\n🔗 Correquisito: ${d.coreq.join(", ")}`;
-      if (d.equiv) tooltip += `\n🔄 Equivalente: ${d.equiv.join(", ")}`;
-      div.title = tooltip;
-
-      const spanTexto = document.createElement("span");
       const reqStatus = checarRequisitos(d);
-      
-      if (reqStatus.liberadaTotal) {
-        spanTexto.innerHTML = `${d.n} (${horariosTxt})${isEAD ? " (EAD)" : ""}`;
-      } else {
-        spanTexto.innerHTML = `<span class="icone-cadeado">🔒</span> ${d.n} (${horariosTxt})${isEAD ? " (EAD)" : ""}`;
-        div.classList.add("bloqueada");
+      const jaConcluida = concluidas.includes(d.n);
+
+      const infoDiv = document.createElement("div");
+      infoDiv.className = "disc-info";
+
+      const nomeDiv = document.createElement("div");
+      nomeDiv.className = "disc-nome";
+      nomeDiv.innerText = (!reqStatus.liberadaTotal && !jaConcluida) ? `🔒 ${d.n}` : d.n;
+
+      const badgesDiv = document.createElement("div");
+      badgesDiv.className = "disc-badges";
+
+      d.h.forEach(codigoH => {
+        const badge = document.createElement("span");
+        badge.className = "badge-horario";
+        badge.innerText = codigoH;
+        badgesDiv.appendChild(badge);
+      });
+
+      if (isEAD) {
+        const badgeEad = document.createElement("span");
+        badgeEad.className = "badge-ead";
+        badgeEad.innerText = "EAD";
+        badgesDiv.appendChild(badgeEad);
       }
+
+      infoDiv.appendChild(nomeDiv);
+      infoDiv.appendChild(badgesDiv);
 
       const btnConcluir = document.createElement("span");
       btnConcluir.className = "btn-concluir";
-      btnConcluir.innerHTML = "✔"; 
+      btnConcluir.innerHTML = "✔";
       btnConcluir.title = "Marcar como concluída";
       btnConcluir.onclick = (event) => toggleConcluida(d, div, event);
 
-      div.appendChild(spanTexto);
+      div.appendChild(infoDiv);
       div.appendChild(btnConcluir);
-      
+
+      // Eventos do Tooltip Customizado
+      div.addEventListener("mouseenter", (e) => mostrarTooltip(d, e));
+      div.addEventListener("mousemove", (e) => posicionarTooltip(e));
+      div.addEventListener("mouseleave", esconderTooltip);
+
       domMap.set(d, div);
 
-      if(concluidas.includes(d.n)) {
+      if (jaConcluida) {
         div.classList.add("concluida");
-        div.classList.remove("bloqueada"); 
+      } else if (!reqStatus.liberadaTotal) {
+        div.classList.add("bloqueada");
       }
 
-      const taSelecionada = d.h.every(b => usadas[b] === d.n);
-      if(taSelecionada && !concluidas.includes(d.n)) {
-          div.classList.add("selecionada");
+      if (d.h.every(b => usadas[b] === d.n) && !jaConcluida) {
+        div.classList.add("selecionada");
       }
 
       div.onclick = () => toggleDisciplina(d, div);
-
       divPeriodo.appendChild(div);
     });
 
     container.appendChild(divPeriodo);
   }
-  atualizarInsignias(); 
+
+  atualizarInsignias();
 }
 
-// Inicializações finais
-aplicarInterfaceVersao(); 
-renderizarListaPeriodos(); 
-atualizarCelulas(); 
+// Inicialização
+aplicarInterfaceCurso();
+aplicarInterfaceVersao();
+renderizarListaPeriodos();
+atualizarCelulas();
 atualizarContador();
 atualizarProgresso();
