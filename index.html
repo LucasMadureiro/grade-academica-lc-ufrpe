@@ -6,7 +6,7 @@
   <title>UFRPE Grade Planner — LCC & BCC</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
   <script src="script.js" defer></script>
@@ -39,6 +39,9 @@
 
         <!-- Botão Simulador de Formatura -->
         <button type="button" id="btn-previsao" class="btn-nav-previsao" onclick="abrirModalPrevisao()">🎓 Previsão de Formatura</button>
+
+        <!-- Botão Calendário 2027 & Regras -->
+        <button type="button" id="btn-calendario" class="btn-nav-calendario" onclick="abrirModalCalendario()">📅 Calendário 2027 &amp; Regras</button>
 
         <!-- Botão Tema -->
         <button type="button" id="btn-tema" class="btn-nav-tema" onclick="toggleTema()">🌙 Modo Escuro</button>
@@ -97,9 +100,9 @@
             <span>Disciplinas:</span>
             <strong id="contador">0</strong>
           </div>
-          <div class="stat-pill">
-            <span>Carga Horária:</span>
-            <strong id="carga-horaria">0h</strong>
+          <div class="stat-pill" id="pill-carga-horaria" title="Limite regulamentar (Art. 233): 28h/sem no Noturno (LCC) e 36h/sem no Diurno (BCC)">
+            <span>Carga Semanal:</span>
+            <strong id="carga-horaria">0h / 28h máx.</strong>
           </div>
 
           <button type="button" id="btn-auto" class="btn-action btn-auto" onclick="gerarGradeAutomatica()">✨ Auto-Completar</button>
@@ -207,8 +210,82 @@
     </div>
   </div>
 
+  <!-- MODAL: CALENDÁRIO ACADÊMICO 2027 & REGRAS UFRPE (SEDE) -->
+  <div id="modal-calendario" class="modal-backdrop oculta" role="dialog" aria-modal="true" aria-labelledby="modal-cal-titulo" onclick="fecharModalCalendarioFora(event)">
+    <div class="modal-card modal-card-cal">
+      <div class="modal-header">
+        <div>
+          <h2 id="modal-cal-titulo">📅 Calendário Acadêmico 2027 &amp; Regras UFRPE (Sede)</h2>
+          <p class="modal-sub">Datas oficiais de Dois Irmãos e normas do Regulamento Geral da Graduação (Resolução CEPE nº 744/2024)</p>
+        </div>
+        <button type="button" class="modal-close" onclick="fecharModalCalendario()" aria-label="Fechar">×</button>
+      </div>
+
+      <!-- Faixa de Contagem Regressiva -->
+      <div class="cal-countdown-bar" id="cal-countdown-bar"></div>
+
+      <!-- Abas Internas -->
+      <div class="cal-tabs" role="tablist">
+        <button type="button" class="cal-tab active" data-caltab="2027-1" onclick="trocarAbaCalendario('2027-1')">📘 Semestre 2027.1</button>
+        <button type="button" class="cal-tab" data-caltab="2027-2" onclick="trocarAbaCalendario('2027-2')">📙 Semestre 2027.2</button>
+        <button type="button" class="cal-tab" data-caltab="feriados" onclick="trocarAbaCalendario('feriados')">🏖️ Feriados &amp; Sábados</button>
+        <button type="button" class="cal-tab" data-caltab="regras" onclick="trocarAbaCalendario('regras')">⚖️ Regras CEPE 744/2024</button>
+        <button type="button" class="cal-tab" data-caltab="calculadora" onclick="trocarAbaCalendario('calculadora')">🧮 Calculadora de Média</button>
+      </div>
+
+      <div class="modal-body" id="cal-modal-body">
+        <div id="cal-panel-2027-1" class="cal-panel active"></div>
+        <div id="cal-panel-2027-2" class="cal-panel"></div>
+        <div id="cal-panel-feriados" class="cal-panel"></div>
+        <div id="cal-panel-regras" class="cal-panel"></div>
+        <div id="cal-panel-calculadora" class="cal-panel">
+          <div class="calc-card">
+            <h3>Simulador Oficial de Notas (1ª VA, 2ª VA, 3ª VA e Final)</h3>
+            <p class="section-hint">Na UFRPE, a média parcial considera as <strong>2 maiores notas</strong> entre 1ª VA, 2ª VA e 3ª VA. Aprovação direta com média &ge; 7,0; Prova Final para quem fica entre 3,0 e 6,9 (precisa fechar média final &ge; 5,0).</p>
+            <div class="calc-inputs">
+              <label>
+                <span>1ª VA (0 a 10)</span>
+                <input type="number" id="calc-va1" min="0" max="10" step="0.1" placeholder="Ex: 6.5" oninput="atualizarCalculadoraMedia()">
+              </label>
+              <label>
+                <span>2ª VA (0 a 10)</span>
+                <input type="number" id="calc-va2" min="0" max="10" step="0.1" placeholder="Ex: 7.0" oninput="atualizarCalculadoraMedia()">
+              </label>
+              <label>
+                <span>3ª VA (Opcional — Reposição/Sub)</span>
+                <input type="number" id="calc-va3" min="0" max="10" step="0.1" placeholder="Opcional" oninput="atualizarCalculadoraMedia()">
+              </label>
+            </div>
+            <div id="calc-resultado-box" class="calc-result">
+              Preencha pelo menos duas notas acima para calcular sua situação acadêmica.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer-fonte">
+        Fonte oficial: Calendário Acadêmico 2027 (Sede / Recife) e Resolução CEPE/UFRPE nº 744/2024 • Conteúdo integrado offline.
+      </div>
+    </div>
+  </div>
+
   <!-- TOOLTIP CUSTOMIZADO FLUTUANTE -->
   <div id="custom-tooltip" class="custom-tooltip oculta" role="tooltip"></div>
 
+  <footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <strong>Planejador Acadêmico · DC/UFRPE</strong>
+      <span>Desenvolvido por <strong>Lucas Madureiro Matias</strong> · Licenciatura em Computação</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com/LucasMadureiro/grade-academica-lc-ufrpe" target="_blank" rel="noopener noreferrer">
+        Código no GitHub ↗
+      </a>
+      <span class="footer-sep">•</span>
+      <span>2025</span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

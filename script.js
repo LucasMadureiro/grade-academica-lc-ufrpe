@@ -121,18 +121,189 @@ const cursosConfig = {
     sigla: "LCC",
     titulo: "Disciplinas por Período — LCC (Noite)",
     maxPeriodos: 9,
+    limiteHorasSemanais: 28, // Art. 233 CEPE 744/2024 (Noturno)
     disciplinas: disciplinasLCC
   },
   bcc: {
     sigla: "BCC",
     titulo: "Disciplinas por Período — BCC (Tarde)",
     maxPeriodos: 5,
+    limiteHorasSemanais: 36, // Art. 233 CEPE 744/2024 (Vespertino/Matutino)
     disciplinas: disciplinasBCC
   }
 };
 
 const todasDisciplinas = [...disciplinasLCC, ...disciplinasBCC];
 const insignias = ["", "⛰️", "💧", "⚡", "🌿", "💖", "🔮", "🌋", "🌍", "🏆"];
+
+/* ===============================
+   BASE OFICIAL: CALENDÁRIO 2027 (SEDE) & REGULAMENTO CEPE 744/2024
+=============================== */
+const calendario2027Sede = [
+  // 2027.1
+  { inicio: "2027-03-01", fim: "2027-03-02", semestre: "2027.1", titulo: "Matrícula Regular e R.O.D.A. (SIGAA)", desc: "Solicitação de turmas no SIGAA para 2027.1 (processamento nos dias 04 e 05/03)." },
+  { inicio: "2027-03-01", fim: "2027-04-02", semestre: "2027.1", titulo: "Suspensão de Programa (Trancamento do Semestre)", desc: "Prazo para trancar o semestre inteiro (suspensão total de vínculo no período)." },
+  { inicio: "2027-03-05", fim: "2027-03-29", semestre: "2027.1", titulo: "Trancamento de Matrícula em Turmas", desc: "Prazo no SIGAA para trancar disciplinas isoladas sem reprovação por nota/falta." },
+  { inicio: "2027-03-08", fim: "2027-03-08", semestre: "2027.1", titulo: "Início das Aulas 2027.1 (Sede)", desc: "Primeiro dia letivo do semestre 2027.1 na Sede (102 dias letivos previstos)." },
+  { inicio: "2027-03-08", fim: "2027-03-09", semestre: "2027.1", titulo: "Rematrícula (Ajustes no SIGAA)", desc: "Ajuste de matrícula no SIGAA (processamento nos dias 11 e 12/03)." },
+  { inicio: "2027-03-13", fim: "2027-03-13", semestre: "2027.1", titulo: "Matrícula Extraordinária", desc: "Vagas residuais por ordem imediata de clique (não aceita cadeiras com correquisito)." },
+  { inicio: "2027-05-28", fim: "2027-05-28", semestre: "2027.1", titulo: "Prazo Final: Aproveitamento / Incorporação de Estudos", desc: "Data limite para solicitar dispensa/equivalência de disciplinas cursadas anteriormente." },
+  { inicio: "2027-06-24", fim: "2027-06-24", semestre: "2027.1", titulo: "Prazo Final: Análise de Atividades Autônomas", desc: "Data limite para submeter certificados de horas complementares em 2027.1." },
+  { inicio: "2027-07-10", fim: "2027-07-10", semestre: "2027.1", titulo: "Término das Aulas e Limite de Defesa de TCC / ESO", desc: "Último dia de aula de 2027.1 e prazo final para defesa de TCC e entrega de relatório de estágio." },
+  { inicio: "2027-07-12", fim: "2027-07-19", semestre: "2027.1", titulo: "Provas Finais 2027.1", desc: "Semana de exames finais de 2027.1 (atenção: 16/07 é feriado municipal em Recife)." },
+
+  // 2027.2
+  { inicio: "2027-08-02", fim: "2027-08-03", semestre: "2027.2", titulo: "Matrícula Regular e R.O.D.A. 2027.2 (SIGAA)", desc: "Solicitação de turmas no SIGAA para 2027.2 (processamento nos dias 05 e 06/08)." },
+  { inicio: "2027-08-02", fim: "2027-09-03", semestre: "2027.2", titulo: "Suspensão de Programa 2027.2", desc: "Prazo para trancar o semestre 2027.2 por completo." },
+  { inicio: "2027-08-06", fim: "2027-08-27", semestre: "2027.2", titulo: "Trancamento de Matrícula em Turmas 2027.2", desc: "Prazo no SIGAA para trancar disciplinas isoladas em 2027.2." },
+  { inicio: "2027-08-09", fim: "2027-08-09", semestre: "2027.2", titulo: "Início das Aulas 2027.2 (Sede)", desc: "Primeiro dia letivo do semestre 2027.2 na Sede (101 dias letivos previstos)." },
+  { inicio: "2027-08-09", fim: "2027-08-10", semestre: "2027.2", titulo: "Rematrícula 2027.2 (Ajustes no SIGAA)", desc: "Ajuste de matrícula no SIGAA (processamento nos dias 12 e 13/08)." },
+  { inicio: "2027-08-13", fim: "2027-08-13", semestre: "2027.2", titulo: "Matrícula Extraordinária 2027.2", desc: "Vagas residuais por ordem imediata de chegada no SIGAA." },
+  { inicio: "2027-10-08", fim: "2027-10-08", semestre: "2027.2", titulo: "Prazo Final: Aproveitamento de Estudos 2027.2", desc: "Data limite para solicitar equivalência/aproveitamento de disciplinas." },
+  { inicio: "2027-11-19", fim: "2027-11-19", semestre: "2027.2", titulo: "Prazo Final: Atividades Autônomas 2027.2", desc: "Data limite para submeter horas complementares em 2027.2." },
+  { inicio: "2027-12-11", fim: "2027-12-11", semestre: "2027.2", titulo: "Término das Aulas 2027.2 e Limite TCC / ESO", desc: "Encerramento das aulas de 2027.2 e prazo limite de defesa de TCC e relatório de estágio." },
+  { inicio: "2027-12-13", fim: "2027-12-17", semestre: "2027.2", titulo: "Provas Finais 2027.2", desc: "Semana de avaliações finais do semestre 2027.2." }
+];
+
+const feriados2027Sede = [
+  { data: "01/01 (Sex)", nome: "Confraternização Universal", tipo: "Feriado Nacional", impacto: "Recesso acadêmico" },
+  { data: "08 a 10/02 (Seg–Qua)", nome: "Carnaval e Quarta-feira de Cinzas", tipo: "Ponto Facultativo / Feriado", impacto: "Antes do início de 2027.1" },
+  { data: "06/03 (Sáb)", nome: "Data Magna de Pernambuco", tipo: "Feriado Estadual", impacto: "Antes do início de 2027.1" },
+  { data: "26/03 (Sex)", nome: "Paixão de Cristo", tipo: "Feriado Nacional", impacto: "Sem aula na sexta (2027.1)" },
+  { data: "21/04 (Qua)", nome: "Tiradentes", tipo: "Feriado Nacional", impacto: "Sem aula na quarta (2027.1)" },
+  { data: "01/05 (Sáb)", nome: "Dia Mundial do Trabalho", tipo: "Feriado Nacional", impacto: "Sem atividades no sábado (2027.1)" },
+  { data: "27/05 (Qui)", nome: "Corpus Christi", tipo: "Ponto Facultativo", impacto: "Ponto facultativo (2027.1)" },
+  { data: "24/06 (Qui)", nome: "São João", tipo: "Feriado Regional (Recife)", impacto: "Sem aula na quinta (2027.1)" },
+  { data: "16/07 (Sex)", nome: "Nossa Senhora do Carmo", tipo: "Feriado Municipal (Recife)", impacto: "Cai dentro da semana de Provas Finais de 2027.1" },
+  { data: "07/09 (Ter)", nome: "Independência do Brasil", tipo: "Feriado Nacional", impacto: "Sem aula na terça (2027.2)" },
+  { data: "12/10 (Ter)", nome: "Nossa Senhora Aparecida", tipo: "Feriado Nacional", impacto: "Sem aula na terça (2027.2)" },
+  { data: "15/10 (Sex)", nome: "Dia do(a) Professor(a)", tipo: "Dia Letivo Normal", impacto: "Aulas e atividades acadêmicas MANTIDAS normalmente" },
+  { data: "28/10 (Qui)", nome: "Dia do(a) Servidor(a) Público(a)", tipo: "Ponto Facultativo (Lei 8.112)", impacto: "Ponto facultativo (2027.2)" },
+  { data: "02/11 (Ter)", nome: "Finados", tipo: "Feriado Nacional", impacto: "Sem aula na terça (2027.2)" },
+  { data: "15/11 (Seg)", nome: "Proclamação da República", tipo: "Feriado Nacional", impacto: "Sem aula na segunda (2027.2)" },
+  { data: "20/11 (Sáb)", nome: "Consciência Negra", tipo: "Feriado Nacional", impacto: "Sem atividades no sábado (2027.2)" },
+  { data: "08/12 (Qua)", nome: "Nossa Senhora da Conceição", tipo: "Feriado Municipal (Recife)", impacto: "Sem aula na quarta (2027.2)" },
+  { data: "24/12 e 31/12 (Sex)", nome: "Vésperas de Natal e Ano Novo", tipo: "Ponto Facultativo (após 13h)", impacto: "Recesso de fim de ano" },
+  { data: "25/12 (Sáb)", nome: "Natal", tipo: "Feriado Nacional", impacto: "Recesso de fim de ano" }
+];
+
+const regrasCEPE744 = [
+  {
+    titulo: "🎯 Diferença entre Matrícula Regular, Rematrícula e Extraordinária (Arts. 234–244)",
+    texto: `1. **Matrícula Regular:** Você solicita as turmas no SIGAA; ao fim do prazo ocorre o **processamento** por prioridade e IEA (não importa quem clicou primeiro).
+2. **Rematrícula:** Fase de ajuste para trocar horários ou tentar vagas remanescentes; também passa por processamento.
+3. **Matrícula Extraordinária:** Preenchimento **imediato por ordem de clique** (sem processamento).
+   ⚠️ *Restrições da Extraordinária:* Não permite trancar/substituir turmas já deferidas e **não aceita disciplinas com correquisito** (ex.: Programação I + Lab Programação I).`
+  },
+  {
+    titulo: "🏆 Ordem de Prioridade nas Vagas do SIGAA (Art. 235)",
+    texto: `O SIGAA distribui as vagas nesta ordem exata:
+1. **Nivelado:** Obrigatória do seu período atual exato.
+2. **Concluinte:** Provável formando no semestre.
+3. **Em Recuperação:** Obrigatória atrasada (de períodos anteriores) ou optativa.
+4. **Adiantando:** Obrigatória de períodos futuros.
+5. **Eletiva:** Disciplina fora da matriz do seu curso.
+
+**Critérios de desempate dentro do mesmo grupo:**
+1º Quem **nunca** trancou nem reprovou por falta na disciplina;
+2º Maior **IEA** (Índice de Eficiência Acadêmica).`
+  },
+  {
+    titulo: "🔓 Quebra / Flexibilização de Pré-Requisito (Art. 52)",
+    texto: `Você pode cursar uma disciplina **junto** com seu pré-requisito se cumprir **todos** estes critérios:
+• Já ter cursado o pré-requisito nos **últimos 2 semestres letivos**;
+• Não ter reprovado por falta e ter obtido **média ≥ 3,0** nele;
+• A disciplina desejada ser **obrigatória**;
+• Usar esse recurso para **no máximo 1 disciplina** no semestre (e apenas 1 vez na vida para aquela mesma cadeira).
+
+🎓 **Exceção de Concluinte:** Se faltar apenas essa cadeia de pré-requisito para você **se formar no semestre**, você pode cursá-las juntas **mesmo sem nunca ter cursado o pré-requisito antes**.`
+  },
+  {
+    titulo: "🔗 Regra de Correquisito (Art. 51)",
+    texto: `Correquisitos são componentes que devem ser cursados **simultaneamente** no mesmo semestre (ex.: *Programação I* + *Lab Programação I*), salvo se você já tiver sido aprovado em um deles anteriormente.
+• Não é possível se matricular em apenas um deles sozinho (nem na Matrícula Extraordinária).
+• Se você **trancar** um dos componentes durante o semestre, o SIGAA cancela/tranca automaticamente o correquisito vinculado.`
+  },
+  {
+    titulo: "⏱️ Limites de Carga Horária Semanal (Art. 233)",
+    texto: `• **Cursos Noturnos (LCC):** máximo de **28h semanais** *(equivale a 7 disciplinas de 4h/sem, ou 14 blocos na grade)*.
+• **Cursos Vespertinos/Matutinos (BCC):** máximo de **36h semanais** *(equivale a 9 disciplinas de 4h/sem, ou 18 blocos)*.
+• **Mínimo por semestre:** equivalente a pelo menos **2 disciplinas obrigatórias/optativas** da matriz (salvo concluintes que precisem de menos para finalizar o curso).
+• Ultrapassar o teto semanal exige anuência formal da Coordenação do Curso.`
+  },
+  {
+    titulo: "🕒 Horários dos Blocos — Tarde vs. Noite (Anexo I e Art. 57)",
+    texto: `**Turno da Manhã / Tarde (BCC — 60 min/aula):**
+• **M23:** 08h00 às 10h00 | **M45:** 10h00 às 12h00
+• **T23:** 14h00 às 16h00 | **T45:** 16h00 às 18h00
+
+**Turno da Noite (LCC — 50 min/aula, Art. 57):**
+• **N12:** 18h30 às 20h10 *(1h40)*
+• **N34:** 20h10 às 21h50 *(1h40)*
+*(No turno noturno, a diferença dos 10 minutos por aula é compensada ao longo do semestre de 101–102 dias letivos para fechar os múltiplos exatos de 15h/30h/60h).*`
+  },
+  {
+    titulo: "📝 Notas, Aprovação por Média e 3ª VA (Arts. 136–142)",
+    texto: `• **Aprovação Direta (por média):** Você passa direto se obtiver **média ≥ 7,0** considerando as **2 maiores notas** entre **1ª VA, 2ª VA e 3ª VA** (com ≥ 75% de frequência).
+• **3ª VA (Reposição / Substitutiva):**
+  – Quem faltou à 1ª ou 2ª VA faz a 3ª VA para compor as duas notas;
+  – Quem já fez as duas primeiras provas **também pode fazer a 3ª VA** para substituir a menor nota e tentar alcançar média 7,0 (ou melhorar a média para a Final);
+  – *Requisito:* ter realizado **pelo menos 1** das duas primeiras avaliações.`
+  },
+  {
+    titulo: "🎯 Regras da Prova Final (Arts. 141–144)",
+    texto: `• **Quem vai para a Final:** Alunos com frequência ≥ 75% e média parcial entre **3,0 e 6,9**. *(Média < 3,0 reprova direto).*
+• **Cálculo de aprovação:** **(Média Parcial + Nota da Final) ÷ 2 ≥ 5,0**. *(Ex.: se sua média parcial for 5,0, você precisa tirar pelo menos 5,0 na Final).*
+• ⚠️ **Importante:** A Prova Final **NÃO tem reposição/segunda chamada** se você faltar!
+• 📅 **Datas em 2027:** 12 a 19/07/2027 (2027.1) e 13 a 17/12/2027 (2027.2).`
+  },
+  {
+    titulo: "📋 Frequência, Limite de Faltas e Atestado Médico (Arts. 137 e 145)",
+    texto: `• **Frequência mínima:** **75% de presença** (você pode faltar até **25%** da carga horária total — cerca de 15h em uma cadeira de 60h, equivalente a ~7 a 8 encontros duplos).
+• **Atestado médico comum NÃO abona falta!** Os 25% de margem já existem para cobrir imprevistos pontuais.
+• **Exceções legais (Regime de Exercícios Domiciliares — Art. 146):** Apenas em casos previstos em lei (gestação a partir do 8º mês, doenças infectocontagiosas/incapacitantes prolongadas ≥ 15 dias, serviço militar ou guarda religiosa), mediante pedido formal com laudo.`
+  },
+  {
+    titulo: "⏸️ Trancamento de Disciplina vs. Suspensão de Programa (Arts. 247–252)",
+    texto: `**1. Trancamento em Turma (disciplina isolada):**
+• **2027.1:** 05/03 a 29/03/2027 | **2027.2:** 06/08 a 27/08/2027
+• Não afeta a média do IEA, mas **conta como 1 insucesso** naquela obrigatória (máximo de 2 trancamentos na mesma cadeira).
+
+**2. Suspensão de Programa (trancamento do semestre inteiro):**
+• **2027.1:** 01/03 a 02/04/2027 | **2027.2:** 02/08 a 03/09/2027
+• Limite máximo de **4 semestres** ao longo do curso (calouros do 1º período só podem suspender por motivo de força maior comprovado).`
+  },
+  {
+    titulo: "⚠️ R.O.D.A. e Cancelamento de Programa / Jubilamento (Arts. 321 e 330)",
+    texto: `• **3 insucessos** (reprovação por nota, falta ou trancamento) na **mesma disciplina obrigatória** → Você entra no **R.O.D.A.** (Regime de Observação de Desempenho Acadêmico). Sua matrícula precisa de aval da Coordenação, mas você ganha **bônus de 100% no IEA** na disputa por vaga nessa cadeira.
+• **4 insucessos** na **mesma disciplina obrigatória** → **Cancelamento de Programa** (desligamento).
+• Também gera cancelamento: abandono (não se matricular no semestre), reprovar em todas as cadeiras por 2 semestres seguidos sem justificativa ou estourar o prazo máximo de integralização.`
+  },
+  {
+    titulo: "🎓 Atividades Autônomas (120h) e Extensão — ACE (Arts. 23 e 28)",
+    texto: `• **Atividades Autônomas (Horas Complementares):** Licenciaturas exigem no mínimo **120 horas** (monitoria, PIBIC, eventos, cursos, projetos, representação estudantil).
+  – *Prazos finais de envio em 2027:* **24/06/2027** (2027.1) e **19/11/2027** (2027.2).
+• **Extensão (ACE):** Todos os currículos atualizados exigem no mínimo **10% da carga horária total do curso** em Atividades Curriculares de Extensão (ações com impacto direto na comunidade externa à UFRPE).`
+  },
+  {
+    titulo: "🔄 Equivalência e Aproveitamento de Estudos (Arts. 266–275)",
+    texto: `• **Entre LCC e BCC:** Disciplinas previstas como equivalentes no PPC são sincronizadas automaticamente aqui no planejador (e reconhecidas via equivalência na coordenação caso tenham códigos distintos e ≥ 75% de compatibilidade de ementa e carga horária).
+• **De outra IES / curso anterior:** Solicita-se **Incorporação de Estudos** no SIGAA anexando histórico e ementas autenticadas.
+• **Prazos limites em 2027:** **28/05/2027** (2027.1) e **08/10/2027** (2027.2).`
+  },
+  {
+    titulo: "🎓 TCC, Estágio Supervisionado (ESO) e Colação de Grau",
+    texto: `• **Prazo limite de defesa de TCC e entrega de relatório de ESO:**
+  – **2027.1:** até **10/07/2027** *(último dia de aula)*
+  – **2027.2:** até **11/12/2027** *(último dia de aula)*
+• Para **colar grau**, além das disciplinas obrigatórias, optativas, TCC e ESO aprovados, é indispensável ter integralizado as **Atividades Autônomas**, a carga de **Extensão (ACE)** e estar regular com o **ENADE** (quando convocado).`
+  },
+  {
+    titulo: "📊 IEA — Índice de Eficiência Acadêmica (Art. 312)",
+    texto: `O **IEA** é o coeficiente oficial de desempenho do aluno na UFRPE. Ele pondera suas notas finais pela carga horária das disciplinas e penaliza reprovações e trancamentos excessivos.
+• **Impacto direto:** Desempate nas vagas de matrícula no SIGAA e seleção para bolsas de **Monitoria, PIBIC, PIBID, Residência Pedagógica e Extensão**.`
+  }
+];
 
 /* ===============================
    CONTROLES DE TEMA, CURSO E MODO
@@ -177,7 +348,7 @@ function salvarConcluidasCurso(lista = concluidas, curso = cursoAtual) {
    SINCRONIZAÇÃO DE EQUIVALÊNCIAS
 =============================== */
 function normalizarNome(str) {
-  return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 }
 
 function saoEquivalentes(discA, discB) {
@@ -261,6 +432,7 @@ function selecionarCurso(novoCurso) {
   aplicarInterfaceCurso();
   renderizarListaPeriodos();
   atualizarCelulas();
+  atualizarContador();
   atualizarProgresso();
 
   const nomeCurso = cursoAtual === "bcc" ? "BCC (Tarde - 1º ao 5º período)" : "LCC (Noite - 1º ao 9º período)";
@@ -303,7 +475,7 @@ function mostrarAlerta(mensagem, tipo = "erro") {
   alertaDiv.classList.remove("oculta");
 
   clearTimeout(alertaTimeout);
-  alertaTimeout = setTimeout(() => alertaDiv.classList.add("oculta"), 3500);
+  alertaTimeout = setTimeout(() => alertaDiv.classList.add("oculta"), 3800);
 }
 
 /* ===============================
@@ -475,7 +647,6 @@ function avancarSemestre(info, passos) {
   return { ano, semestre, label: `${ano}.${semestre}` };
 }
 
-// Calcula para cada disciplina a maior cadeia de dependentes futuros (Caminho Crítico)
 function calcularPesosCaminhoCritico(listaDisciplinas) {
   const mapaFilhos = new Map();
   listaDisciplinas.forEach(d => mapaFilhos.set(d.n, []));
@@ -519,7 +690,6 @@ function calcularPesosCaminhoCritico(listaDisciplinas) {
   return memo;
 }
 
-// Mapeia disciplinas na grade atual, incluindo equivalentes adicionadas pelo outro curso
 function obterDisciplinasEmCursoMapeadas(listaAtual, pagasSimuladas) {
   const nomesBrutosGrade = Array.from(new Set(Object.values(usadas)));
   const mapeadas = [];
@@ -556,7 +726,6 @@ function executarSimulacao(disciplinaReprovada = "", limitePorSemestre = 6) {
     concluidas.filter(nome => listaAtual.some(d => d.n === nome))
   );
 
-  // Disciplinas atualmente montadas na grade (Semestre 0)
   const mapeadasGrade = obterDisciplinasEmCursoMapeadas(listaAtual, pagasSimuladas);
   const nomesNaGradeAtual = mapeadasGrade.map(m => m.nome);
 
@@ -802,8 +971,150 @@ function atualizarSimulacaoPrevisao() {
   }
 }
 
+/* ===============================
+   MODAL CALENDÁRIO 2027, REGRAS E CALCULADORA DE MÉDIA
+=============================== */
+function formatarDataCurtaBR(iso) {
+  const [ano, mes, dia] = iso.split("-");
+  return `${dia}/${mes}/${ano}`;
+}
+
+function formatarMarkdownSimples(texto) {
+  return (texto || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.*?)\*/g, "<em>$1</em>");
+}
+
+function renderizarConteudoCalendario() {
+  // 1. Contagem regressiva
+  const countdownEl = document.getElementById("cal-countdown-bar");
+  if (countdownEl) {
+    const hojeIso = new Date().toISOString().slice(0, 10);
+    const proximo = calendario2027Sede.find(ev => ev.fim >= hojeIso) || calendario2027Sede[0];
+    const diffMs = new Date(`${proximo.inicio}T00:00:00`) - new Date();
+    const diffDias = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    const badgeTexto = diffDias > 0 ? `Faltam ${diffDias} dia(s)` : "Em andamento / Próximo marco";
+
+    countdownEl.innerHTML = `
+      <span>📌 <strong>Próximo marco (${proximo.semestre}):</strong> ${proximo.titulo} (${formatarDataCurtaBR(proximo.inicio)})</span>
+      <span class="cal-countdown-badge">${badgeTexto}</span>
+    `;
+  }
+
+  // 2. Painéis 2027.1 e 2027.2
+  ["2027.1", "2027.2"].forEach(sem => {
+    const panelId = sem === "2027.1" ? "cal-panel-2027-1" : "cal-panel-2027-2";
+    const panel = document.getElementById(panelId);
+    if (!panel) return;
+
+    const eventos = calendario2027Sede.filter(e => e.semestre === sem);
+    panel.innerHTML = eventos.map(ev => {
+      const periodoTxt = ev.inicio === ev.fim
+        ? formatarDataCurtaBR(ev.inicio)
+        : `${ev.inicio.slice(8,10)}/${ev.inicio.slice(5,7)} a ${formatarDataCurtaBR(ev.fim)}`;
+      return `
+        <div class="cal-event-row">
+          <div class="cal-event-date">${periodoTxt}</div>
+          <div class="cal-event-info">
+            <strong>${ev.titulo}</strong>
+            <span>${ev.desc}</span>
+          </div>
+        </div>
+      `;
+    }).join("");
+  });
+
+  // 3. Painel Feriados
+  const panelFeriados = document.getElementById("cal-panel-feriados");
+  if (panelFeriados) {
+    panelFeriados.innerHTML = feriados2027Sede.map(f => `
+      <div class="cal-event-row">
+        <div class="cal-event-date">${f.data}</div>
+        <div class="cal-event-info">
+          <strong>${f.nome} <em class="cal-tag-tipo">${f.tipo}</em></strong>
+          <span>${f.impacto}</span>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // 4. Painel Regras CEPE 744/2024
+  const panelRegras = document.getElementById("cal-panel-regras");
+  if (panelRegras) {
+    panelRegras.innerHTML = regrasCEPE744.map(item => `
+      <div class="cal-rule-card">
+        <h4>${item.titulo}</h4>
+        <div class="cal-rule-text">${formatarMarkdownSimples(item.texto)}</div>
+      </div>
+    `).join("");
+  }
+}
+
+function abrirModalCalendario() {
+  const modal = document.getElementById("modal-calendario");
+  if (!modal) return;
+  renderizarConteudoCalendario();
+  modal.classList.remove("oculta");
+}
+
+function fecharModalCalendario() {
+  const modal = document.getElementById("modal-calendario");
+  if (modal) modal.classList.add("oculta");
+}
+
+function fecharModalCalendarioFora(event) {
+  if (event.target && event.target.id === "modal-calendario") {
+    fecharModalCalendario();
+  }
+}
+
+function trocarAbaCalendario(aba) {
+  document.querySelectorAll(".cal-tab").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.caltab === aba);
+  });
+  document.querySelectorAll(".cal-panel").forEach(panel => {
+    panel.classList.toggle("active", panel.id === `cal-panel-${aba}`);
+  });
+}
+
+function atualizarCalculadoraMedia() {
+  const n1 = parseFloat(document.getElementById("calc-va1")?.value);
+  const n2 = parseFloat(document.getElementById("calc-va2")?.value);
+  const n3 = parseFloat(document.getElementById("calc-va3")?.value);
+  const box = document.getElementById("calc-resultado-box");
+  if (!box) return;
+
+  const validas = [n1, n2, n3].filter(v => !isNaN(v) && v >= 0 && v <= 10);
+  if (validas.length < 2) {
+    box.className = "calc-result";
+    box.innerHTML = "Preencha pelo menos duas notas válidas (entre 0 e 10) para calcular sua situação.";
+    return;
+  }
+
+  validas.sort((a, b) => b - a);
+  const media = (validas[0] + validas[1]) / 2;
+
+  if (media >= 7.0) {
+    box.className = "calc-result ok";
+    box.innerHTML = `✅ <strong>Aprovado por média!</strong> Média das 2 maiores notas: <strong>${media.toFixed(2)}</strong> (≥ 7,0).`;
+  } else if (media >= 3.0) {
+    const precisa = Math.max(0, 10 - media);
+    box.className = "calc-result warn";
+    box.innerHTML = `⚠️ <strong>Prova Final!</strong> Sua média parcial é <strong>${media.toFixed(2)}</strong>. Você precisa tirar no mínimo <strong>${precisa.toFixed(2)}</strong> na Final para fechar com média 5,0 (com ≥ 75% de frequência).`;
+  } else {
+    box.className = "calc-result fail";
+    box.innerHTML = `❌ <strong>Reprovado por média.</strong> Sua média parcial ficou em <strong>${media.toFixed(2)}</strong> (< 3,0), sem direito à Prova Final.`;
+  }
+}
+
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") fecharModalPrevisao();
+  if (e.key === "Escape") {
+    fecharModalPrevisao();
+    fecharModalCalendario();
+  }
 });
 
 /* ===============================
@@ -841,8 +1152,24 @@ function atualizarInsignias() {
 function atualizarContador() {
   const disciplinasUnicas = new Set(Object.values(usadas));
   document.getElementById("contador").innerText = disciplinasUnicas.size;
+
   const totalHoras = Object.keys(usadas).length * 2;
-  document.getElementById("carga-horaria").innerText = `${totalHoras}h/sem`;
+  const limiteMax = cursosConfig[cursoAtual].limiteHorasSemanais;
+  const cargaEl = document.getElementById("carga-horaria");
+  const pillEl = document.getElementById("pill-carga-horaria");
+
+  if (cargaEl) {
+    cargaEl.innerText = `${totalHoras}h / ${limiteMax}h máx.`;
+  }
+  if (pillEl) {
+    const excedeu = totalHoras > limiteMax;
+    pillEl.classList.toggle("excedeu-limite", excedeu);
+    if (excedeu) {
+      pillEl.title = `⚠️ Atenção (Art. 233): Você ultrapassou o teto regulamentar de ${limiteMax}h/sem do ${cursosConfig[cursoAtual].sigla}. Exige aval da Coordenação.`;
+    } else {
+      pillEl.title = `Dentro do teto regulamentar do ${cursosConfig[cursoAtual].sigla} (${limiteMax}h/sem — Art. 233 CEPE 744/2024).`;
+    }
+  }
 }
 
 function removerDisciplinaDaGradePorNome(nome) {
@@ -942,7 +1269,8 @@ function editarAtividade(codigo) {
 =============================== */
 function gerarGradeAutomatica() {
   const sigla = cursosConfig[cursoAtual].sigla;
-  if (!confirm(`Preencher horários livres com as disciplinas disponíveis de ${sigla}, priorizando os primeiros períodos?`)) {
+  const limiteMax = cursosConfig[cursoAtual].limiteHorasSemanais;
+  if (!confirm(`Preencher horários livres com as disciplinas disponíveis de ${sigla} (respeitando o teto de ${limiteMax}h/sem), priorizando os primeiros períodos?`)) {
     return;
   }
 
@@ -958,6 +1286,9 @@ function gerarGradeAutomatica() {
       if (!checarRequisitos(d).liberadaTotal) continue;
       if (d.h.some(b => usadas[b] || atividades[b])) continue;
 
+      const horasPrevistas = (Object.keys(usadas).length + d.h.length) * 2;
+      if (horasPrevistas > limiteMax) continue;
+
       d.h.forEach(b => usadas[b] = d.n);
       adicionadas++;
     }
@@ -969,7 +1300,7 @@ function gerarGradeAutomatica() {
     atualizarContador();
     mostrarAlerta(`✨ ${adicionadas} disciplina(s) encaixada(s) na sua grade!`, "sucesso");
   } else {
-    mostrarAlerta("Nenhuma disciplina pôde ser encaixada (horários ocupados ou pré-requisitos pendentes).");
+    mostrarAlerta("Nenhuma disciplina pôde ser encaixada (horários ocupados, teto de horas ou pré-requisitos pendentes).");
   }
 }
 
@@ -1021,13 +1352,11 @@ function baixarGrade() {
     backgroundColor: document.body.classList.contains("dark-mode") ? "#111827" : "#ffffff",
     scale: 2,
     onclone: (docClone) => {
-      // Garante opacidade 100% e cores sólidas nos blocos das disciplinas
       docClone.querySelectorAll(".celula-bloco").forEach(bloco => {
         bloco.style.animation = "none";
         bloco.style.opacity = "1";
       });
 
-      // Corrige a coluna "Turno" no PNG (html2canvas não renderiza bem writing-mode vertical-rl)
       const thTurno = docClone.querySelector(".col-turno");
       if (thTurno) {
         thTurno.style.width = "68px";
@@ -1082,6 +1411,12 @@ function toggleDisciplina(d, elemento, silencioso = false) {
       }
     }
     d.h.forEach(b => usadas[b] = d.n);
+
+    const limiteMax = cursosConfig[cursoAtual].limiteHorasSemanais;
+    const novasHoras = Object.keys(usadas).length * 2;
+    if (!silencioso && novasHoras > limiteMax) {
+      mostrarAlerta(`⚠️ Aviso (Art. 233): Você atingiu ${novasHoras}h/sem (limite padrão de ${limiteMax}h/sem no ${cursosConfig[cursoAtual].sigla}).`);
+    }
   }
 
   localStorage.setItem("minhaGrade", JSON.stringify(usadas));
