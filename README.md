@@ -18,8 +18,8 @@ Acesse o projeto online: (https://lucasmadureiro.github.io/grade-academica-lc-uf
 * **🔥 Identificação de Caminho Crítico e Gargalos:** Calcula automaticamente a maior cadeia sequencial de pré-requisitos pendentes (ex.: `Metodologia do Ensino → ESO I → ESO II → ESO III → ESO IV`), destacando as disciplinas sem folga que atrasam o curso em caso de reprovação.
 * **⚠️ Teste de Estresse ("E se eu reprovar..."):** Permite simular a reprovação de qualquer disciplina em curso ou disponível e calcula em tempo real se a data final de formatura será empurrada ou se o atraso é absorvido por outras trilhas.
 * **📅 Cronograma Sugerido Semestre a Semestre:** Gera uma linha do tempo futura distribuindo as matérias pendentes sem choques de horário, respeitando correquisitos e o limite máximo de disciplinas por semestre escolhido pelo aluno.
-  **Calendário Acadêmico 2027 & Guia CEPE 744/2024 Integrados:** Consulta offline às datas oficiais de 2027.1 e 2027.2 (Sede/Dois Irmãos), feriados com impacto letivo, contagem regressiva para o próximo marco e resumo das principais regras do Regulamento Geral da Graduação (prioridade no SIGAA, quebra de pré-requisito, correquisitos e teto de carga horária).
-  **Calculadora Oficial de Média (1ª VA, 2ª VA, 3ª VA e Final):** Simulador embutido seguindo a regra das duas maiores notas da UFRPE e cálculo da nota mínima necessária na Prova Final.
+* **Calendário Acadêmico 2027 & Guia CEPE 744/2024 Integrados:** Consulta offline às datas oficiais de 2027.1 e 2027.2 (Sede/Dois Irmãos), feriados com impacto letivo, contagem regressiva para o próximo marco e resumo das principais regras do Regulamento Geral da Graduação (prioridade no SIGAA, quebra de pré-requisito, correquisitos e teto de carga horária).
+* **Calculadora Oficial de Média (1ª VA, 2ª VA, 3ª VA e Final):** Simulador embutido seguindo a regra das duas maiores notas da UFRPE e cálculo da nota mínima necessária na Prova Final.
 
 ---
 
